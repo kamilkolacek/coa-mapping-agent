@@ -12,7 +12,7 @@ changes a pick, and what the agent never does on its own.
 | Pick a target for accounts the rules score under 0.80 | Claude Code | `/map-review`, choosing only from that account's own three candidates, or `NONE` |
 | Place suspense accounts (Suspense, Ask My Accountant, Uncategorized) | **A person** | The agent never maps them |
 | Accept, change or reject every flagged pick | **A person** | Edit `output/mapping.csv` |
-| Sign off the whole mapping for the first period | **A person** | `python3 -m coa_mapper approve output/mapping.csv` |
+| Sign off the whole mapping for the first period | **A person** | `python3 -m coa_mapper approve output/mapping.csv --by "Your Name"` |
 | Post anything to a ledger or ERP | **A person, outside this repo** | The agent has no way to do it |
 
 ## What the agent never does on its own
@@ -70,8 +70,10 @@ hasn't changed. Claude Code's high picks and exact name matches on large balance
 3. Check `output/tieout.md`. All four checks should pass. The tie-out reflects the agent's run, not
    your edits to `mapping.csv`, so if you moved an account between the balance sheet and the income
    statement, recheck those totals yourself.
-4. Approve: `python3 -m coa_mapper approve output/mapping.csv`. Every row with a target is saved to
-   `data/approved_mappings.csv` with today's date. Earlier approvals for other accounts are kept.
+4. Approve, with your name: `python3 -m coa_mapper approve output/mapping.csv --by "Your Name"`.
+   Every row with a target is saved to `data/approved_mappings.csv` with today's date and your
+   name, and added to `data/approval_log.csv`. Earlier approvals for other accounts are kept.
+   The command won't run without a name.
 
 ## How approvals carry to the next month
 
@@ -107,12 +109,17 @@ What the files record today:
 - `output/candidates.csv`: the three candidates the rules offered for each account.
 - `output/claude_picks.csv`: Claude Code's picks, ratings and reasons.
 - `output/tieout.md`: the four checks, pass or fail.
-- `data/approved_mappings.csv`: each approved account, its target and the approval date.
+- `data/approved_mappings.csv`: each approved account, its target, the approval date and who
+  approved it.
+- `data/approval_log.csv`: one line for every account each time it's approved, with the time, who
+  approved it, the previous target and the new one, and whether it was new, changed or
+  reconfirmed. The agent only ever adds to this file.
 
 **Current gaps.**
 
-- The approval doesn't record **who** approved, and it doesn't keep the previous target when a
-  mapping changes. Keep your own sign-off record, such as a close checklist with the approver's name.
+- The approver's name is typed, not checked against a login, and the files are plain CSVs that
+  anyone with access to the folder can edit. Keep the folder access-controlled and keep your own
+  close sign-off as well.
 - `output/` is overwritten on each run. Copy it to a dated folder (for example
   `runs/2026-10-northbeam/`) or use `--out` to keep each month's evidence.
 - Overrides made by editing `mapping.csv` aren't logged separately. Comparing `mapping.csv` with

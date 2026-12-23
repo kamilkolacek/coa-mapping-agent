@@ -1,0 +1,89 @@
+approved_at,approved_by,entity_id,account_number,account_name,previous_target_id,target_id,action
+2026-12-23 20:08:12,Demo Reviewer,NBA,1010,Chase Operating Checking,,1000,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,1020,Chase Savings,,1000,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,1030,Stripe Clearing,,1350,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,1200,Accounts Receivable,,1100,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,1210,Allowance for Bad Debts,,1150,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,1300,Prepaid Insurance,,1300,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,1310,Prepaid Software,,1300,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,1320,Employee Advances,,1350,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,1500,Computer Equipment,,1500,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,1510,Studio Equipment,,1500,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,1590,Accum Depr - Equipment,,1550,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,1600,Podcast Catalog Rights,,1400,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,1700,Security Deposits,,1900,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,2000,Accounts Payable,,2000,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,2100,Credit Card - Amex,,2000,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,2200,Accrued Liabilities,,2100,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,2210,Accrued Wages,,2150,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,2220,Accrued PTO,,2150,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,2300,Deferred Sponsorship Revenue,,2200,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,2400,Sales Tax Payable,,2300,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,2500,Host Royalties Payable,,2000,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,2700,SBA Loan,,2600,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,3000,Members' Capital,,3000,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,3100,Members' Distributions,,3100,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,3900,Retained Earnings,,3100,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,4000,Sponsorship Revenue,,4100,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,4010,Programmatic Ad Revenue,,4100,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,4100,Premium Subscriptions,,4000,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,4200,Content Licensing Income,,4200,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,4900,Merch Sales,,4900,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,5000,Host Royalties,,5000,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,5100,Hosting - Megaphone,,5100,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,5200,Stripe Fees,,5200,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,6000,Salaries & Wages,,6000,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,6010,Payroll Taxes,,6050,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,6020,Health Insurance,,6050,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,6030,Contractors - Editors,,6000,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,6100,Facebook Ads,,6200,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,6110,Promo Swaps,,6200,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,6200,Software Subscriptions,,6300,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,6300,Rent,,6400,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,6310,Utilities,,6400,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,6400,Legal & Accounting,,6500,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,6500,Travel,,6600,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,6510,Meals,,6600,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,6600,Depreciation Expense,,6700,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,6700,Bad Debt,,6800,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,6800,Bank Charges,,6900,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,7000,Interest Expense,,7000,new
+2026-12-23 20:08:12,Demo Reviewer,NBA,7100,Interest Income,,7100,new
+2026-12-23 20:08:12,Demo Reviewer,KML,0030,Office Equipment and Fixtures,,1500,new
+2026-12-23 20:08:12,Demo Reviewer,KML,0031,Office Equipment Depreciation,,1550,new
+2026-12-23 20:08:12,Demo Reviewer,KML,0050,Motor Vehicles,,1500,new
+2026-12-23 20:08:12,Demo Reviewer,KML,0051,Motor Vehicles Depreciation,,1550,new
+2026-12-23 20:08:12,Demo Reviewer,KML,1100,Trade Debtors,,1100,new
+2026-12-23 20:08:12,Demo Reviewer,KML,1103,Prepayments,,1300,new
+2026-12-23 20:08:12,Demo Reviewer,KML,1104,Accrued Income,,1200,new
+2026-12-23 20:08:12,Demo Reviewer,KML,1200,Bank Current Account,,1000,new
+2026-12-23 20:08:12,Demo Reviewer,KML,1210,Bank Deposit Account,,1000,new
+2026-12-23 20:08:12,Demo Reviewer,KML,1230,Petty Cash,,1000,new
+2026-12-23 20:08:12,Demo Reviewer,KML,2100,Trade Creditors,,2000,new
+2026-12-23 20:08:12,Demo Reviewer,KML,2109,Accruals,,2100,new
+2026-12-23 20:08:12,Demo Reviewer,KML,2110,Deferred Income,,2200,new
+2026-12-23 20:08:12,Demo Reviewer,KML,2200,VAT Liability,,2300,new
+2026-12-23 20:08:12,Demo Reviewer,KML,2210,PAYE and NIC Payable,,2150,new
+2026-12-23 20:08:12,Demo Reviewer,KML,2230,Corporation Tax,,2350,new
+2026-12-23 20:08:12,Demo Reviewer,KML,2300,Bank Loan,,2600,new
+2026-12-23 20:08:12,Demo Reviewer,KML,3000,Ordinary Shares,,3000,new
+2026-12-23 20:08:12,Demo Reviewer,KML,3200,Profit and Loss Account,,3100,new
+2026-12-23 20:08:12,Demo Reviewer,KML,4000,Sales - Advertising,,4100,new
+2026-12-23 20:08:12,Demo Reviewer,KML,4010,Sales - Licensing,,4200,new
+2026-12-23 20:08:12,Demo Reviewer,KML,4900,Other Income,,7100,new
+2026-12-23 20:08:12,Demo Reviewer,KML,5000,Cost of Sales - Production,,5000,new
+2026-12-23 20:08:12,Demo Reviewer,KML,6201,Advertising,,6200,new
+2026-12-23 20:08:12,Demo Reviewer,KML,7000,Gross Wages,,6000,new
+2026-12-23 20:08:12,Demo Reviewer,KML,7006,Employers NI,,6050,new
+2026-12-23 20:08:12,Demo Reviewer,KML,7010,Directors' Remuneration,,6000,new
+2026-12-23 20:08:12,Demo Reviewer,KML,7100,Rent,,6400,new
+2026-12-23 20:08:12,Demo Reviewer,KML,7200,Electricity,,6400,new
+2026-12-23 20:08:12,Demo Reviewer,KML,7400,Travelling,,6600,new
+2026-12-23 20:08:12,Demo Reviewer,KML,7500,Office Stationery,,6900,new
+2026-12-23 20:08:12,Demo Reviewer,KML,7502,Telephone and Internet,,6900,new
+2026-12-23 20:08:12,Demo Reviewer,KML,7600,Legal Fees,,6500,new
+2026-12-23 20:08:12,Demo Reviewer,KML,7601,Audit and Accountancy,,6500,new
+2026-12-23 20:08:12,Demo Reviewer,KML,7900,Bank Interest Charges,,7000,new
+2026-12-23 20:08:12,Demo Reviewer,KML,7906,Exchange Rate Variance,,7100,new
+2026-12-23 20:08:12,Demo Reviewer,KML,8000,Depreciation,,6700,new
+2026-12-23 20:08:12,Demo Reviewer,KML,8200,Corporation Tax Charge,,8000,new

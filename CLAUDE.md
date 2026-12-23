@@ -38,6 +38,7 @@ coa_mapper/          the Python package
   rollup.py          mapped trial balance, tie-out checks, approve step (stage 4)
   agent.py           runs the whole thing on one trial balance
   __main__.py        command line: python3 -m coa_mapper
+  safe_csv.py        escapes text that could run as a spreadsheet formula in output CSVs
 tests/               unittest tests, one file per stage
 .claude/commands/
   map-review.md      the /map-review judgment step (stage 3)
@@ -48,6 +49,7 @@ data/                sample data: target chart, source trial balances, ranges, a
   synonyms.csv       general accounting glossary (UK and US terms), not answers
   materiality.csv    each entity's materiality level, for the MATERIAL flag
   approved_mappings.csv  written by the approve step; reused next period (not in the repo)
+  approval_log.csv   every approval, who made it and what changed (added to, never rewritten)
 output/              files the agent writes (not committed)
 ```
 
@@ -65,5 +67,5 @@ read the answer key.
 python3 -m unittest discover tests -v                                  # run all tests
 python3 -m coa_mapper data/source_tb_northbeam_2026-10.csv               # rules, then /map-review
 python3 -m coa_mapper data/source_tb_northbeam_2026-10.csv --picks output/claude_picks.csv
-python3 -m coa_mapper approve output/mapping.csv                         # after a person signs off
+python3 -m coa_mapper approve output/mapping.csv --by "Name"             # after a person signs off
 ```

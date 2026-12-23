@@ -79,7 +79,7 @@ Claude reads the top three candidates for each account the rules left under 0.80
 
 ```bash
 # 4. Review output/review_queue.csv, fix anything in output/mapping.csv, then approve
-python3 -m coa_mapper approve output/mapping.csv
+python3 -m coa_mapper approve output/mapping.csv --by "Your Name"
 
 # 5. Next month, only new or renamed accounts come back
 python3 -m coa_mapper data/source_tb_northbeam_2026-11.csv
@@ -178,7 +178,7 @@ The agent never matches on account number alone. The number is used only to look
 | `MATERIAL` | Balance over the entity's [materiality level](data/materiality.csv), not yet approved, and scored under 0.85 (exact name matches and high-confidence picks are skipped) |
 | `NEW_ACCOUNT` | The entity has approved mappings, and this account isn't one of them (new or renamed) |
 
-A reviewer clears the queue and signs off the whole mapping once for the first period. After that, only new or changed accounts come back. Approved accounts carry no flags.
+A reviewer clears the queue and signs off the whole mapping once for the first period. After that, only new or changed accounts come back. Approved accounts carry no flags. Every approval records the reviewer's name and is added to `data/approval_log.csv`, and every CSV the agent writes escapes text that could run as a spreadsheet formula.
 
 ---
 
@@ -198,7 +198,7 @@ All written to `output/` (or the folder you give with `--out`):
 
 ## Tests
 
-31 tests with Python's built-in `unittest`, run with `python3 -m unittest discover tests -v`:
+38 tests with Python's built-in `unittest`, run with `python3 -m unittest discover tests -v`:
 
 1. Each sample trial balance balances.
 2. Every source account appears exactly once in `mapping.csv`.
@@ -209,7 +209,7 @@ All written to `output/` (or the folder you give with `--out`):
 7. November reuses October's approved mappings at 1.00 and flags only the new account.
 8. Hand-checked three-account examples for loading, matching and roll-up, which you can follow on paper.
 
-Plus checks that renumbering accounts doesn't change any pick, that `MATERIAL` skips high-confidence picks, that Claude's picks outside the candidates or on suspense accounts are ignored, that a renamed account comes back for review, and that the tie-out catches a balance sheet account moved to the income statement.
+Plus checks that renumbering accounts doesn't change any pick, that `MATERIAL` skips high-confidence picks, that output CSVs escape spreadsheet formulas, that approvals record who approved and are logged, that Claude's picks outside the candidates or on suspense accounts are ignored, that a renamed account comes back for review, and that the tie-out catches a balance sheet account moved to the income statement.
 
 ---
 
