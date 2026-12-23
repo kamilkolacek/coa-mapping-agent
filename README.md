@@ -244,6 +244,7 @@ Trial balances are at month end, with income statement accounts year to date, an
 CLAUDE.md                        agent instructions and hard rules
 INSTRUCTIONS.md                  step-by-step guide for running it on your own data
 SECURITY.md                      how to report a problem, and how the agent handles data
+CHANGELOG.md                     what changed in each version
 .claude/commands/map-review.md   the /map-review judgment step
 coa_mapper/                      the Python package
   data.py                        load the CSV files
