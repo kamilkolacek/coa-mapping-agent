@@ -92,6 +92,8 @@ To skip Claude and use the saved picks instead: `python3 -m coa_mapper data/sour
 
 **Using your own trial balances?** [INSTRUCTIONS.md](INSTRUCTIONS.md) walks through preparing the files, running a month, working the review queue, approving, and fixing common problems.
 
+**Want the picture first?** The [step-by-step guide](docs/GUIDE.md) shows the whole process in flow charts, and there's a [PDF copy](docs/COA_Mapping_Agent_Guide.pdf) to share or upload.
+
 ---
 
 ## What the review queue looks like
@@ -255,6 +257,7 @@ coa_mapper/                      the Python package
   __main__.py                    command line: python3 -m coa_mapper
 data/                            synthetic inputs and the answer key
 examples/sample-run/             Claude's saved picks and full outputs for both companies and November
+docs/                            step-by-step guide with diagrams (GUIDE.md) and a PDF copy
 tests/                           unittest tests, one file per build stage
 ```
 
