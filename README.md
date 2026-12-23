@@ -242,6 +242,7 @@ Trial balances are at month end, with income statement accounts year to date, an
 
 ```
 CLAUDE.md                        agent instructions and hard rules
+HUMAN_IN_THE_LOOP.md             who decides what, the review queue, approvals and escalation
 INSTRUCTIONS.md                  step-by-step guide for running it on your own data
 SECURITY.md                      how to report a problem, and how the agent handles data
 .claude/commands/map-review.md   the /map-review judgment step
@@ -263,7 +264,7 @@ tests/                           unittest tests, one file per build stage
 - Write journal entries or change any ledger.
 - Translate currencies. Kestrel stays in GBP for now.
 - Map departments or cost centers.
-- Replace a reviewer's sign-off. It drafts the mapping; a person approves it.
+- Replace a reviewer's sign-off. It drafts the mapping; a person approves it. See [HUMAN_IN_THE_LOOP.md](HUMAN_IN_THE_LOOP.md) for who decides what.
 
 Later versions could add currency translation, department and cost center mapping for planning-system loads, and an audit log of every pick and approval.
 
