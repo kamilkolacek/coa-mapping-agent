@@ -131,3 +131,7 @@ Later: currency translation, department and cost center mapping, and an audit lo
 - Write journal entries or change any ledger.
 - Translate currencies (Kestrel stays in GBP for now).
 - Replace a reviewer's sign-off. It drafts the mapping; a person approves it.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
