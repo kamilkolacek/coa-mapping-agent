@@ -1,0 +1,89 @@
+entity_id,account_number,account_name,target_id,approved_on
+KML,0030,Office Equipment and Fixtures,1500,2026-12-23
+KML,0031,Office Equipment Depreciation,1550,2026-12-23
+KML,0050,Motor Vehicles,1500,2026-12-23
+KML,0051,Motor Vehicles Depreciation,1550,2026-12-23
+KML,1100,Trade Debtors,1100,2026-12-23
+KML,1103,Prepayments,1300,2026-12-23
+KML,1104,Accrued Income,1200,2026-12-23
+KML,1200,Bank Current Account,1000,2026-12-23
+KML,1210,Bank Deposit Account,1000,2026-12-23
+KML,1230,Petty Cash,1000,2026-12-23
+KML,2100,Trade Creditors,2000,2026-12-23
+KML,2109,Accruals,2100,2026-12-23
+KML,2110,Deferred Income,2200,2026-12-23
+KML,2200,VAT Liability,2300,2026-12-23
+KML,2210,PAYE and NIC Payable,2150,2026-12-23
+KML,2230,Corporation Tax,2350,2026-12-23
+KML,2300,Bank Loan,2600,2026-12-23
+KML,3000,Ordinary Shares,3000,2026-12-23
+KML,3200,Profit and Loss Account,3100,2026-12-23
+KML,4000,Sales - Advertising,4100,2026-12-23
+KML,4010,Sales - Licensing,4200,2026-12-23
+KML,4900,Other Income,7100,2026-12-23
+KML,5000,Cost of Sales - Production,5000,2026-12-23
+KML,6201,Advertising,6200,2026-12-23
+KML,7000,Gross Wages,6000,2026-12-23
+KML,7006,Employers NI,6050,2026-12-23
+KML,7010,Directors' Remuneration,6000,2026-12-23
+KML,7100,Rent,6400,2026-12-23
+KML,7200,Electricity,6400,2026-12-23
+KML,7400,Travelling,6600,2026-12-23
+KML,7500,Office Stationery,6900,2026-12-23
+KML,7502,Telephone and Internet,6900,2026-12-23
+KML,7600,Legal Fees,6500,2026-12-23
+KML,7601,Audit and Accountancy,6500,2026-12-23
+KML,7900,Bank Interest Charges,7000,2026-12-23
+KML,7906,Exchange Rate Variance,7100,2026-12-23
+KML,8000,Depreciation,6700,2026-12-23
+KML,8200,Corporation Tax Charge,8000,2026-12-23
+NBA,1010,Chase Operating Checking,1000,2026-12-23
+NBA,1020,Chase Savings,1000,2026-12-23
+NBA,1030,Stripe Clearing,1350,2026-12-23
+NBA,1200,Accounts Receivable,1100,2026-12-23
+NBA,1210,Allowance for Bad Debts,1150,2026-12-23
+NBA,1300,Prepaid Insurance,1300,2026-12-23
+NBA,1310,Prepaid Software,1300,2026-12-23
+NBA,1320,Employee Advances,1350,2026-12-23
+NBA,1500,Computer Equipment,1500,2026-12-23
+NBA,1510,Studio Equipment,1500,2026-12-23
+NBA,1590,Accum Depr - Equipment,1550,2026-12-23
+NBA,1600,Podcast Catalog Rights,1400,2026-12-23
+NBA,1700,Security Deposits,1900,2026-12-23
+NBA,2000,Accounts Payable,2000,2026-12-23
+NBA,2100,Credit Card - Amex,2000,2026-12-23
+NBA,2200,Accrued Liabilities,2100,2026-12-23
+NBA,2210,Accrued Wages,2150,2026-12-23
+NBA,2220,Accrued PTO,2150,2026-12-23
+NBA,2300,Deferred Sponsorship Revenue,2200,2026-12-23
+NBA,2400,Sales Tax Payable,2300,2026-12-23
+NBA,2500,Host Royalties Payable,2000,2026-12-23
+NBA,2700,SBA Loan,2600,2026-12-23
+NBA,3000,Members' Capital,3000,2026-12-23
+NBA,3100,Members' Distributions,3100,2026-12-23
+NBA,3900,Retained Earnings,3100,2026-12-23
+NBA,4000,Sponsorship Revenue,4100,2026-12-23
+NBA,4010,Programmatic Ad Revenue,4100,2026-12-23
+NBA,4100,Premium Subscriptions,4000,2026-12-23
+NBA,4200,Content Licensing Income,4200,2026-12-23
+NBA,4900,Merch Sales,4900,2026-12-23
+NBA,5000,Host Royalties,5000,2026-12-23
+NBA,5100,Hosting - Megaphone,5100,2026-12-23
+NBA,5200,Stripe Fees,5200,2026-12-23
+NBA,6000,Salaries & Wages,6000,2026-12-23
+NBA,6010,Payroll Taxes,6050,2026-12-23
+NBA,6020,Health Insurance,6050,2026-12-23
+NBA,6030,Contractors - Editors,6000,2026-12-23
+NBA,6100,Facebook Ads,6200,2026-12-23
+NBA,6110,Promo Swaps,6200,2026-12-23
+NBA,6200,Software Subscriptions,6300,2026-12-23
+NBA,6300,Rent,6400,2026-12-23
+NBA,6310,Utilities,6400,2026-12-23
+NBA,6400,Legal & Accounting,6500,2026-12-23
+NBA,6500,Travel,6600,2026-12-23
+NBA,6510,Meals,6600,2026-12-23
+NBA,6600,Depreciation Expense,6700,2026-12-23
+NBA,6700,Bad Debt,6800,2026-12-23
+NBA,6800,Bank Charges,6900,2026-12-23
+NBA,7000,Interest Expense,7000,2026-12-23
+NBA,7100,Interest Income,7100,2026-12-23

@@ -300,9 +300,11 @@ def apply_picks(rows, candidates, picks, targets, approved=None, materiality=Non
         if pick is None:
             continue
         label = f"{row['entity_id']} {row['account_number']} {row['account_name']}"
-        if row["method"] in ("suspense", "approved", "exact") or row["confidence"] >= REVIEW_BELOW:
-            warnings.append(f"{label}: not open for judgment, pick ignored")
+        if row["method"] == "suspense":
+            warnings.append(f"{label}: suspense accounts are never mapped automatically, pick ignored")
             continue
+        if row["method"] in ("approved", "exact") or row["confidence"] >= REVIEW_BELOW:
+            continue      # already settled by a person or the rules; no judgment needed
         rating = pick["rating"].strip().lower()
         if rating not in CLAUDE_SCORES:
             warnings.append(f"{label}: rating '{pick['rating']}' is not high, medium or low, pick ignored")

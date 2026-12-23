@@ -1,0 +1,31 @@
+target_id,target_name,account_type,fs_line,debit,credit,balance,source_accounts
+1000,Cash and cash equivalents,Asset,Current assets,387969.67,0.00,387969.67,3
+1100,Accounts receivable,Asset,Current assets,512640.75,0.00,512640.75,1
+1200,Unbilled receivables,Asset,Current assets,46250.00,0.00,46250.00,1
+1300,Prepaid expenses,Asset,Current assets,18900.00,0.00,18900.00,1
+1500,Property and equipment,Asset,Non-current assets,126500.00,0.00,126500.00,2
+1550,Accumulated depreciation,Asset,Non-current assets,0.00,59200.00,-59200.00,2
+2000,Accounts payable,Liability,Current liabilities,0.00,96320.18,-96320.18,1
+2100,Accrued expenses,Liability,Current liabilities,0.00,38750.00,-38750.00,1
+2150,Accrued payroll and benefits,Liability,Current liabilities,0.00,29880.00,-29880.00,1
+2200,Deferred revenue,Liability,Current liabilities,0.00,88000.00,-88000.00,1
+2300,Sales tax payable,Liability,Current liabilities,0.00,41236.90,-41236.90,1
+2350,Income taxes payable,Liability,Current liabilities,0.00,54000.00,-54000.00,1
+2600,Long-term debt,Liability,Non-current liabilities,0.00,150000.00,-150000.00,1
+3000,Paid-in capital,Equity,Equity,0.00,100000.00,-100000.00,1
+3100,Retained earnings,Equity,Equity,0.00,75291.12,-75291.12,1
+4100,Advertising revenue,Revenue,Revenue,0.00,2180400.00,-2180400.00,1
+4200,Licensing revenue,Revenue,Revenue,0.00,615000.00,-615000.00,1
+5000,Content costs and royalties,Expense,Cost of revenue,940000.00,0.00,940000.00,1
+6000,Salaries and wages,Expense,Operating expenses,1030000.00,0.00,1030000.00,2
+6050,Payroll taxes and benefits,Expense,Operating expenses,98400.00,0.00,98400.00,1
+6200,Marketing and advertising,Expense,Operating expenses,88300.00,0.00,88300.00,1
+6400,Rent and facilities,Expense,Operating expenses,107840.00,0.00,107840.00,2
+6500,Professional fees,Expense,Operating expenses,53500.00,0.00,53500.00,2
+6600,Travel and entertainment,Expense,Operating expenses,24300.00,0.00,24300.00,1
+6700,Depreciation and amortization,Expense,Operating expenses,18900.00,0.00,18900.00,1
+6900,Other operating expenses,Expense,Operating expenses,18095.60,0.00,18095.60,2
+7000,Interest expense,Expense,Other income and expense,9750.00,0.00,9750.00,1
+7100,"Other income and expense, net",Other,Other income and expense,0.00,9187.82,-9187.82,2
+8000,Income tax expense,Expense,Income tax,54000.00,0.00,54000.00,1
+UNMAPPED,Not mapped yet,,,1920.00,0.00,1920.00,1

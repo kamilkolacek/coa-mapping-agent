@@ -1,0 +1,115 @@
+entity_id,account_number,account_name,source_type,balance,rule_confidence,rank,target_id,target_name,candidate_score
+KML,0030,Office Equipment and Fixtures,Asset,84500.00,0.71,1,1500,Property and equipment,0.708
+KML,0030,Office Equipment and Fixtures,Asset,84500.00,0.71,2,1350,Other current assets,0.54
+KML,0030,Office Equipment and Fixtures,Asset,84500.00,0.71,3,1900,Other non-current assets,0.537
+KML,0031,Office Equipment Depreciation,Asset,-38200.00,0.69,1,1550,Accumulated depreciation,0.685
+KML,0031,Office Equipment Depreciation,Asset,-38200.00,0.69,2,1500,Property and equipment,0.576
+KML,0031,Office Equipment Depreciation,Asset,-38200.00,0.69,3,1650,Accumulated amortization,0.526
+KML,0050,Motor Vehicles,Asset,42000.00,0.62,1,1500,Property and equipment,0.617
+KML,0050,Motor Vehicles,Asset,42000.00,0.62,2,1300,Prepaid expenses,0.532
+KML,0050,Motor Vehicles,Asset,42000.00,0.62,3,1600,Intangible assets,0.531
+KML,0051,Motor Vehicles Depreciation,Asset,-21000.00,0.71,1,1550,Accumulated depreciation,0.707
+KML,0051,Motor Vehicles Depreciation,Asset,-21000.00,0.71,2,1650,Accumulated amortization,0.53
+KML,0051,Motor Vehicles Depreciation,Asset,-21000.00,0.71,3,1150,Allowance for doubtful accounts,0.519
+KML,1100,Trade Debtors,Asset,512640.75,0.95,1,1100,Accounts receivable,0.89
+KML,1100,Trade Debtors,Asset,512640.75,0.95,2,1200,Unbilled receivables,0.857
+KML,1100,Trade Debtors,Asset,512640.75,0.95,3,1400,Content assets,0.535
+KML,1103,Prepayments,Asset,18900.00,0.95,1,1300,Prepaid expenses,0.89
+KML,1103,Prepayments,Asset,18900.00,0.95,2,1500,Property and equipment,0.551
+KML,1103,Prepayments,Asset,18900.00,0.95,3,1000,Cash and cash equivalents,0.533
+KML,1104,Accrued Income,Asset,46250.00,0.95,1,1200,Unbilled receivables,0.89
+KML,1104,Accrued Income,Asset,46250.00,0.95,2,1100,Accounts receivable,0.711
+KML,1104,Accrued Income,Asset,46250.00,0.95,3,1000,Cash and cash equivalents,0.543
+KML,1200,Bank Current Account,Asset,-12480.33,0.64,1,1000,Cash and cash equivalents,0.641
+KML,1200,Bank Current Account,Asset,-12480.33,0.64,2,1650,Accumulated amortization,0.538
+KML,1200,Bank Current Account,Asset,-12480.33,0.64,3,1550,Accumulated depreciation,0.533
+KML,1210,Bank Deposit Account,Asset,400000.00,0.7,1,1000,Cash and cash equivalents,0.705
+KML,1210,Bank Deposit Account,Asset,400000.00,0.7,2,1600,Intangible assets,0.532
+KML,1210,Bank Deposit Account,Asset,400000.00,0.7,3,1400,Content assets,0.53
+KML,1230,Petty Cash,Asset,450.00,0.72,1,1000,Cash and cash equivalents,0.723
+KML,1230,Petty Cash,Asset,450.00,0.72,2,1500,Property and equipment,0.537
+KML,1230,Petty Cash,Asset,450.00,0.72,3,1200,Unbilled receivables,0.532
+KML,2100,Trade Creditors,Liability,-96320.18,0.95,1,2000,Accounts payable,0.89
+KML,2100,Trade Creditors,Liability,-96320.18,0.95,2,2350,Income taxes payable,0.76
+KML,2100,Trade Creditors,Liability,-96320.18,0.95,3,2300,Sales tax payable,0.754
+KML,2109,Accruals,Liability,-38750.00,0.95,1,2100,Accrued expenses,0.89
+KML,2109,Accruals,Liability,-38750.00,0.95,2,2150,Accrued payroll and benefits,0.651
+KML,2109,Accruals,Liability,-38750.00,0.95,3,2200,Deferred revenue,0.549
+KML,2110,Deferred Income,Liability,-88000.00,0.95,1,2200,Deferred revenue,0.89
+KML,2110,Deferred Income,Liability,-88000.00,0.95,2,2100,Accrued expenses,0.549
+KML,2110,Deferred Income,Liability,-88000.00,0.95,3,2150,Accrued payroll and benefits,0.535
+KML,2200,VAT Liability,Liability,-41236.90,0.77,1,2300,Sales tax payable,0.765
+KML,2200,VAT Liability,Liability,-41236.90,0.77,2,2500,Operating lease liabilities,0.653
+KML,2200,VAT Liability,Liability,-41236.90,0.77,3,2700,Other liabilities,0.652
+KML,2210,PAYE and NIC Payable,Liability,-29880.00,0.61,1,2150,Accrued payroll and benefits,0.615
+KML,2210,PAYE and NIC Payable,Liability,-29880.00,0.61,2,2000,Accounts payable,0.593
+KML,2210,PAYE and NIC Payable,Liability,-29880.00,0.61,3,2300,Sales tax payable,0.576
+KML,2230,Corporation Tax,Liability,-54000.00,0.86,1,2350,Income taxes payable,0.857
+KML,2230,Corporation Tax,Liability,-54000.00,0.86,2,2300,Sales tax payable,0.682
+KML,2230,Corporation Tax,Liability,-54000.00,0.86,3,2150,Accrued payroll and benefits,0.559
+KML,2300,Bank Loan,Liability,-150000.00,0.62,1,2600,Long-term debt,0.623
+KML,2300,Bank Loan,Liability,-150000.00,0.62,2,2400,Content liabilities,0.528
+KML,2300,Bank Loan,Liability,-150000.00,0.62,3,2500,Operating lease liabilities,0.527
+KML,3000,Ordinary Shares,Equity,-100000.00,0.95,1,3000,Paid-in capital,0.89
+KML,3000,Ordinary Shares,Equity,-100000.00,0.95,2,3100,Retained earnings,0.537
+KML,3000,Ordinary Shares,Equity,-100000.00,0.95,3,4000,Subscription revenue,0.271
+KML,3200,Profit and Loss Account,Equity,-75291.12,0.95,1,3100,Retained earnings,0.792
+KML,3200,Profit and Loss Account,Equity,-75291.12,0.95,2,3000,Paid-in capital,0.512
+KML,3200,Profit and Loss Account,Equity,-75291.12,0.95,3,2100,Accrued expenses,0.241
+KML,4000,Sales - Advertising,Revenue,-2180400.00,0.76,1,4100,Advertising revenue,0.755
+KML,4000,Sales - Advertising,Revenue,-2180400.00,0.76,2,4200,Licensing revenue,0.534
+KML,4000,Sales - Advertising,Revenue,-2180400.00,0.76,3,4900,Other revenue,0.532
+KML,4010,Sales - Licensing,Revenue,-615000.00,0.7,1,4200,Licensing revenue,0.701
+KML,4010,Sales - Licensing,Revenue,-615000.00,0.7,2,4100,Advertising revenue,0.589
+KML,4010,Sales - Licensing,Revenue,-615000.00,0.7,3,4900,Other revenue,0.528
+KML,4900,Other Income,Revenue,-12600.00,0.85,1,7100,"Other income and expense, net",0.851
+KML,4900,Other Income,Revenue,-12600.00,0.85,2,4900,Other revenue,0.562
+KML,4900,Other Income,Revenue,-12600.00,0.85,3,4100,Advertising revenue,0.531
+KML,5000,Cost of Sales - Production,Expense,940000.00,0.67,1,5000,Content costs and royalties,0.667
+KML,5000,Cost of Sales - Production,Expense,940000.00,0.67,2,8000,Income tax expense,0.568
+KML,5000,Cost of Sales - Production,Expense,940000.00,0.67,3,6300,Software and subscriptions,0.545
+KML,6201,Advertising,Expense,88300.00,0.76,1,6200,Marketing and advertising,0.755
+KML,6201,Advertising,Expense,88300.00,0.76,2,5200,Payment processing fees,0.54
+KML,6201,Advertising,Expense,88300.00,0.76,3,6600,Travel and entertainment,0.539
+KML,7000,Gross Wages,Expense,820000.00,0.65,1,6000,Salaries and wages,0.651
+KML,7000,Gross Wages,Expense,820000.00,0.65,2,6500,Professional fees,0.549
+KML,7000,Gross Wages,Expense,820000.00,0.65,3,5200,Payment processing fees,0.54
+KML,7006,Employers NI,Expense,98400.00,0.63,1,6050,Payroll taxes and benefits,0.627
+KML,7006,Employers NI,Expense,98400.00,0.63,2,6900,Other operating expenses,0.546
+KML,7006,Employers NI,Expense,98400.00,0.63,3,6100,Stock-based compensation,0.538
+KML,7010,Directors' Remuneration,Expense,210000.00,0.61,1,6000,Salaries and wages,0.611
+KML,7010,Directors' Remuneration,Expense,210000.00,0.61,2,7000,Interest expense,0.542
+KML,7010,Directors' Remuneration,Expense,210000.00,0.61,3,6700,Depreciation and amortization,0.538
+KML,7100,Rent,Expense,96000.00,0.83,1,6400,Rent and facilities,0.826
+KML,7100,Rent,Expense,96000.00,0.83,2,7000,Interest expense,0.529
+KML,7100,Rent,Expense,96000.00,0.83,3,6500,Professional fees,0.528
+KML,7200,Electricity,Expense,11840.00,0.63,1,6400,Rent and facilities,0.63
+KML,7200,Electricity,Expense,11840.00,0.63,2,6600,Travel and entertainment,0.539
+KML,7200,Electricity,Expense,11840.00,0.63,3,6700,Depreciation and amortization,0.534
+KML,7400,Travelling,Expense,24300.00,0.83,1,6600,Travel and entertainment,0.832
+KML,7400,Travelling,Expense,24300.00,0.83,2,5100,Hosting and delivery,0.53
+KML,7400,Travelling,Expense,24300.00,0.83,3,7000,Interest expense,0.527
+KML,7500,Office Stationery,Expense,3215.60,0.64,1,6900,Other operating expenses,0.636
+KML,7500,Office Stationery,Expense,3215.60,0.64,2,6400,Rent and facilities,0.577
+KML,7500,Office Stationery,Expense,3215.60,0.64,3,6300,Software and subscriptions,0.541
+KML,7502,Telephone and Internet,Expense,14880.00,0.59,1,6900,Other operating expenses,0.587
+KML,7502,Telephone and Internet,Expense,14880.00,0.59,2,6600,Travel and entertainment,0.564
+KML,7502,Telephone and Internet,Expense,14880.00,0.59,3,7100,"Other income and expense, net",0.555
+KML,7600,Legal Fees,Expense,22500.00,0.7,1,6500,Professional fees,0.704
+KML,7600,Legal Fees,Expense,22500.00,0.7,2,5200,Payment processing fees,0.688
+KML,7600,Legal Fees,Expense,22500.00,0.7,3,8000,Income tax expense,0.542
+KML,7601,Audit and Accountancy,Expense,31000.00,0.61,1,6500,Professional fees,0.608
+KML,7601,Audit and Accountancy,Expense,31000.00,0.61,2,6200,Marketing and advertising,0.552
+KML,7601,Audit and Accountancy,Expense,31000.00,0.61,3,6400,Rent and facilities,0.55
+KML,7900,Bank Interest Charges,Expense,9750.00,0.66,1,7000,Interest expense,0.655
+KML,7900,Bank Interest Charges,Expense,9750.00,0.66,2,6900,Other operating expenses,0.591
+KML,7900,Bank Interest Charges,Expense,9750.00,0.66,3,7100,"Other income and expense, net",0.548
+KML,7906,Exchange Rate Variance,Expense,3412.18,0.57,1,7100,"Other income and expense, net",0.574
+KML,7906,Exchange Rate Variance,Expense,3412.18,0.57,2,6000,Salaries and wages,0.54
+KML,7906,Exchange Rate Variance,Expense,3412.18,0.57,3,6200,Marketing and advertising,0.532
+KML,8000,Depreciation,Expense,18900.00,0.85,1,6700,Depreciation and amortization,0.85
+KML,8000,Depreciation,Expense,18900.00,0.85,2,6300,Software and subscriptions,0.541
+KML,8000,Depreciation,Expense,18900.00,0.85,3,6500,Professional fees,0.54
+KML,8200,Corporation Tax Charge,Expense,54000.00,0.76,1,8000,Income tax expense,0.762
+KML,8200,Corporation Tax Charge,Expense,54000.00,0.76,2,6050,Payroll taxes and benefits,0.634
+KML,8200,Corporation Tax Charge,Expense,54000.00,0.76,3,7100,"Other income and expense, net",0.632

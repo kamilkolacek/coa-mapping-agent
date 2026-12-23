@@ -1,0 +1,3 @@
+entity_id,account_number,account_name,source_type,balance,target_id,target_name,confidence,method,reason,flags
+NBA,6120,Influencer Marketing,Expense,27500.00,6200,Marketing and advertising,0.85,claude,Claude Code (high): Paid promotion through influencers is marketing and advertising,NEW_ACCOUNT
+NBA,6900,Ask My Accountant,Expense,8593.59,,,0.0,suspense,Suspense-style account: never mapped automatically,SUSPENSE

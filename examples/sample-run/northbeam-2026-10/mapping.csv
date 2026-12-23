@@ -1,0 +1,52 @@
+entity_id,account_number,account_name,source_type,balance,target_id,target_name,confidence,method,reason,flags
+NBA,1010,Chase Operating Checking,Asset,412350.18,1000,Cash and cash equivalents,0.85,claude,Claude Code (high): An operating bank checking account is cash; the lease candidate only shares the word operating,MATERIAL
+NBA,1020,Chase Savings,Asset,250000.00,1000,Cash and cash equivalents,0.85,claude,Claude Code (high): A bank savings account is cash and cash equivalents,MATERIAL
+NBA,1030,Stripe Clearing,Asset,18422.55,1350,Other current assets,0.7,claude,Claude Code (medium): Funds held by a payment processor; Cash was not a candidate and policy decides cash versus other current asset,LOW_CONFIDENCE
+NBA,1200,Accounts Receivable,Asset,684210.40,1100,Accounts receivable,0.95,exact,Name matches 'Accounts receivable' (directly or via the synonym list),
+NBA,1210,Allowance for Bad Debts,Asset,-32000.00,1150,Allowance for doubtful accounts,0.85,claude,Claude Code (high): Reserve against receivables with a credit balance is the doubtful accounts allowance,
+NBA,1300,Prepaid Insurance,Asset,14800.00,1300,Prepaid expenses,0.85,claude,Claude Code (high): Insurance paid in advance is a prepaid expense,
+NBA,1310,Prepaid Software,Asset,22150.00,1300,Prepaid expenses,0.85,claude,Claude Code (high): Software paid in advance is a prepaid expense,
+NBA,1320,Employee Advances,Asset,3500.00,1350,Other current assets,0.85,claude,Claude Code (high): The target description lists employee advances under other current assets,
+NBA,1500,Computer Equipment,Asset,96400.00,1500,Property and equipment,0.85,claude,Claude Code (high): Computers are property and equipment at cost,
+NBA,1510,Studio Equipment,Asset,188750.00,1500,Property and equipment,0.85,claude,Claude Code (high): Studio equipment is property and equipment at cost,MATERIAL
+NBA,1590,Accum Depr - Equipment,Asset,-121330.00,1550,Accumulated depreciation,0.85,claude,Claude Code (high): Abbreviation of accumulated depreciation on equipment; credit balance fits the contra asset,
+NBA,1600,Podcast Catalog Rights,Asset,1250000.00,1400,Content assets,0.7,claude,Claude Code (medium): Catalog rights fit content assets but could be an intangible from the deal; large balance needs a person to confirm,LOW_CONFIDENCE;MATERIAL
+NBA,1700,Security Deposits,Asset,25000.00,1900,Other non-current assets,0.85,claude,Claude Code (high): The target description lists security deposits under other non-current assets,
+NBA,2000,Accounts Payable,Liability,-143880.27,2000,Accounts payable,0.95,exact,Name matches 'Accounts payable' (directly or via the synonym list),
+NBA,2100,Credit Card - Amex,Liability,-18640.92,2000,Accounts payable,0.7,claude,Claude Code (medium): Lumina's chart puts corporate card balances in accounts payable; some groups treat them as accruals so confirm policy,LOW_CONFIDENCE
+NBA,2200,Accrued Liabilities,Liability,-61500.00,2100,Accrued expenses,0.95,exact,Name matches 'Accrued expenses' (directly or via the synonym list),
+NBA,2210,Accrued Wages,Liability,-84300.00,2150,Accrued payroll and benefits,0.85,claude,Claude Code (high): Wages owed belong in accrued payroll rather than general accrued expenses,
+NBA,2220,Accrued PTO,Liability,-41775.00,2150,Accrued payroll and benefits,0.85,claude,Claude Code (high): PTO owed to staff is accrued payroll and benefits,
+NBA,2300,Deferred Sponsorship Revenue,Liability,-215000.00,2200,Deferred revenue,0.85,claude,Claude Code (high): Sponsorship billed before it is earned is deferred revenue,MATERIAL
+NBA,2400,Sales Tax Payable,Liability,-3912.44,2300,Sales tax payable,0.95,exact,Name matches 'Sales tax payable' (directly or via the synonym list),
+NBA,2500,Host Royalties Payable,Liability,-176420.00,2000,Accounts payable,0.5,claude,Claude Code (low): Royalties owed to hosts; Content liabilities (2400) may fit better but was not a candidate,LOW_CONFIDENCE;MATERIAL
+NBA,2700,SBA Loan,Liability,-350000.00,2600,Long-term debt,0.85,claude,Claude Code (high): An SBA loan is a bank loan so long-term debt,MATERIAL
+NBA,3000,Members' Capital,Equity,-800000.00,3000,Paid-in capital,0.95,exact,Name matches 'Paid-in capital' (directly or via the synonym list),
+NBA,3100,Members' Distributions,Equity,120000.00,3100,Retained earnings,0.6,claude,Claude Code (medium): Distributions to LLC members reduce retained earnings; some groups net them against members' capital,SIGN;LOW_CONFIDENCE
+NBA,3900,Retained Earnings,Equity,-160285.05,3100,Retained earnings,0.95,exact,Name matches 'Retained earnings' (directly or via the synonym list),
+NBA,4000,Sponsorship Revenue,Revenue,-3420000.00,4100,Advertising revenue,0.95,exact,Name matches 'Advertising revenue' (directly or via the synonym list),
+NBA,4010,Programmatic Ad Revenue,Revenue,-1184550.30,4100,Advertising revenue,0.85,claude,Claude Code (high): Programmatic ads are advertising revenue,MATERIAL
+NBA,4100,Premium Subscriptions,Revenue,-642880.00,4000,Subscription revenue,0.85,claude,Claude Code (high): Premium subscriptions are subscription revenue,MATERIAL
+NBA,4200,Content Licensing Income,Revenue,-275000.00,4200,Licensing revenue,0.85,claude,Claude Code (high): Fees for licensing content are licensing revenue,MATERIAL
+NBA,4900,Merch Sales,Revenue,-48215.60,4900,Other revenue,0.85,claude,Claude Code (high): Merchandise sales belong in other revenue; they are not advertising,
+NBA,5000,Host Royalties,Expense,1710000.00,5000,Content costs and royalties,0.85,claude,Claude Code (high): Royalties paid to creators are content costs and royalties,MATERIAL
+NBA,5100,Hosting - Megaphone,Expense,96000.00,5100,Hosting and delivery,0.85,claude,Claude Code (high): Megaphone is a podcast hosting platform so hosting and delivery,
+NBA,5200,Stripe Fees,Expense,19284.10,5200,Payment processing fees,0.85,claude,Claude Code (high): Stripe is a payment processor so its fees are payment processing fees,
+NBA,6000,Salaries & Wages,Expense,1580000.00,6000,Salaries and wages,0.95,exact,Name matches 'Salaries and wages' (directly or via the synonym list),
+NBA,6010,Payroll Taxes,Expense,120870.00,6050,Payroll taxes and benefits,0.86,similarity,Closest name and description among same-type accounts (similarity 0.86),
+NBA,6020,Health Insurance,Expense,142300.00,6050,Payroll taxes and benefits,0.85,claude,Claude Code (high): Employee health insurance is a benefit,MATERIAL
+NBA,6030,Contractors - Editors,Expense,238600.00,6000,Salaries and wages,0.7,claude,Claude Code (medium): Contract editors fit contract labor in salaries and wages; could be professional fees depending on the arrangement,LOW_CONFIDENCE;MATERIAL
+NBA,6100,Facebook Ads,Expense,310000.00,6200,Marketing and advertising,0.85,claude,Claude Code (high): Paid social ads are marketing and advertising,MATERIAL
+NBA,6110,Promo Swaps,Expense,-4500.00,6200,Marketing and advertising,0.6,claude,Claude Code (medium): Promotional swaps are a marketing program; the credit balance is unusual for an expense and should be checked,SIGN;LOW_CONFIDENCE
+NBA,6200,Software Subscriptions,Expense,64820.00,6300,Software and subscriptions,0.83,similarity,Closest name and description among same-type accounts (similarity 0.83),
+NBA,6300,Rent,Expense,180000.00,6400,Rent and facilities,0.83,similarity,Closest name and description among same-type accounts (similarity 0.83),MATERIAL
+NBA,6310,Utilities,Expense,14260.00,6400,Rent and facilities,0.85,claude,Claude Code (high): Utilities sit in rent and facilities,
+NBA,6400,Legal & Accounting,Expense,98500.00,6500,Professional fees,0.85,claude,Claude Code (high): Legal and accounting are professional fees,
+NBA,6500,Travel,Expense,41300.00,6600,Travel and entertainment,0.83,similarity,Closest name and description among same-type accounts (similarity 0.83),
+NBA,6510,Meals,Expense,9870.00,6600,Travel and entertainment,0.85,claude,Claude Code (high): Meals are travel and entertainment,
+NBA,6600,Depreciation Expense,Expense,39600.00,6700,Depreciation and amortization,0.85,claude,Claude Code (high): Depreciation expense belongs in depreciation and amortization,
+NBA,6700,Bad Debt,Expense,12000.00,6800,Bad debt expense,0.85,claude,Claude Code (high): Bad debt is the provision for uncollectible receivables,
+NBA,6800,Bank Charges,Expense,2140.00,6900,Other operating expenses,0.85,claude,Claude Code (high): The target description lists bank charges under other operating expenses,
+NBA,6900,Ask My Accountant,Expense,7812.35,,,0.0,suspense,Suspense-style account: never mapped automatically,SUSPENSE
+NBA,7000,Interest Expense,Other,17500.00,7000,Interest expense,0.95,exact,Name matches 'Interest expense' (directly or via the synonym list),
+NBA,7100,Interest Income,Other,-6250.00,7100,"Other income and expense, net",0.85,claude,Claude Code (high): Interest income is non-operating other income,

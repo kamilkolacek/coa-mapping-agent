@@ -1,0 +1,18 @@
+entity_id,account_number,account_name,source_type,balance,target_id,target_name,confidence,method,reason,flags
+KML,4000,Sales - Advertising,Revenue,-2180400.00,4100,Advertising revenue,0.85,claude,Claude Code (high): Advertising sales are advertising revenue,MATERIAL
+KML,5000,Cost of Sales - Production,Expense,940000.00,5000,Content costs and royalties,0.85,claude,Claude Code (high): Production costs in cost of sales are content costs,MATERIAL
+KML,7000,Gross Wages,Expense,820000.00,6000,Salaries and wages,0.85,claude,Claude Code (high): Gross wages are salaries and wages,MATERIAL
+KML,4010,Sales - Licensing,Revenue,-615000.00,4200,Licensing revenue,0.85,claude,Claude Code (high): Licensing sales are licensing revenue,MATERIAL
+KML,1210,Bank Deposit Account,Asset,400000.00,1000,Cash and cash equivalents,0.85,claude,Claude Code (high): A UK deposit account is cash at bank,MATERIAL
+KML,7010,Directors' Remuneration,Expense,210000.00,6000,Salaries and wages,0.85,claude,Claude Code (high): Director pay is in salaries and wages per the target description,MATERIAL
+KML,2300,Bank Loan,Liability,-150000.00,2600,Long-term debt,0.85,claude,Claude Code (high): A bank loan is long-term debt,MATERIAL
+KML,7006,Employers NI,Expense,98400.00,6050,Payroll taxes and benefits,0.85,claude,Claude Code (high): Employer national insurance is an employer payroll tax,MATERIAL
+KML,7100,Rent,Expense,96000.00,6400,Rent and facilities,0.83,similarity,Closest name and description among same-type accounts (similarity 0.83),MATERIAL
+KML,6201,Advertising,Expense,88300.00,6200,Marketing and advertising,0.85,claude,Claude Code (high): Advertising in the expense range is marketing spend not revenue,MATERIAL
+KML,0030,Office Equipment and Fixtures,Asset,84500.00,1500,Property and equipment,0.85,claude,Claude Code (high): Office equipment and fixtures are property and equipment at cost,MATERIAL
+KML,2230,Corporation Tax,Liability,-54000.00,2350,Income taxes payable,0.86,similarity,Closest name and description among same-type accounts (similarity 0.86),MATERIAL
+KML,8200,Corporation Tax Charge,Expense,54000.00,8000,Income tax expense,0.85,claude,Claude Code (high): Corporation tax charge is UK income tax expense,MATERIAL
+KML,4900,Other Income,Revenue,-12600.00,7100,"Other income and expense, net",0.85,similarity,Closest name and description among same-type accounts (similarity 0.85),TYPE_MISMATCH
+KML,1200,Bank Current Account,Asset,-12480.33,1000,Cash and cash equivalents,0.75,claude,Claude Code (high): A UK current account is cash at bank; it is overdrawn so the credit balance needs a look,SIGN;LOW_CONFIDENCE
+KML,7906,Exchange Rate Variance,Expense,3412.18,7100,"Other income and expense, net",0.85,claude,Claude Code (high): Exchange gains and losses are non-operating other income and expense,TYPE_MISMATCH
+KML,9998,Suspense Account,Suspense,1920.00,,,0.0,suspense,Suspense-style account: never mapped automatically,SUSPENSE

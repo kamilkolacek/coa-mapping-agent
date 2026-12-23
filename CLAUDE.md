@@ -43,6 +43,7 @@ tests/               unittest tests, one file per stage
   map-review.md      the /map-review judgment step (stage 3)
 examples/sample-run/
   claude_picks.csv   one reviewed set of Claude Code picks, so tests run without calling Claude
+  northbeam-2026-10/, kestrel-2026-10/, northbeam-2026-11/   full outputs of a sample run
 data/                sample data: target chart, source trial balances, ranges, answer key
   synonyms.csv       general accounting glossary (UK and US terms), not answers
   materiality.csv    each entity's materiality level, for the MATERIAL flag

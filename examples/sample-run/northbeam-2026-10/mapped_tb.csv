@@ -1,0 +1,38 @@
+target_id,target_name,account_type,fs_line,debit,credit,balance,source_accounts
+1000,Cash and cash equivalents,Asset,Current assets,662350.18,0.00,662350.18,2
+1100,Accounts receivable,Asset,Current assets,684210.40,0.00,684210.40,1
+1150,Allowance for doubtful accounts,Asset,Current assets,0.00,32000.00,-32000.00,1
+1300,Prepaid expenses,Asset,Current assets,36950.00,0.00,36950.00,2
+1350,Other current assets,Asset,Current assets,21922.55,0.00,21922.55,2
+1400,Content assets,Asset,Non-current assets,1250000.00,0.00,1250000.00,1
+1500,Property and equipment,Asset,Non-current assets,285150.00,0.00,285150.00,2
+1550,Accumulated depreciation,Asset,Non-current assets,0.00,121330.00,-121330.00,1
+1900,Other non-current assets,Asset,Non-current assets,25000.00,0.00,25000.00,1
+2000,Accounts payable,Liability,Current liabilities,0.00,338941.19,-338941.19,3
+2100,Accrued expenses,Liability,Current liabilities,0.00,61500.00,-61500.00,1
+2150,Accrued payroll and benefits,Liability,Current liabilities,0.00,126075.00,-126075.00,2
+2200,Deferred revenue,Liability,Current liabilities,0.00,215000.00,-215000.00,1
+2300,Sales tax payable,Liability,Current liabilities,0.00,3912.44,-3912.44,1
+2600,Long-term debt,Liability,Non-current liabilities,0.00,350000.00,-350000.00,1
+3000,Paid-in capital,Equity,Equity,0.00,800000.00,-800000.00,1
+3100,Retained earnings,Equity,Equity,0.00,40285.05,-40285.05,2
+4000,Subscription revenue,Revenue,Revenue,0.00,642880.00,-642880.00,1
+4100,Advertising revenue,Revenue,Revenue,0.00,4604550.30,-4604550.30,2
+4200,Licensing revenue,Revenue,Revenue,0.00,275000.00,-275000.00,1
+4900,Other revenue,Revenue,Revenue,0.00,48215.60,-48215.60,1
+5000,Content costs and royalties,Expense,Cost of revenue,1710000.00,0.00,1710000.00,1
+5100,Hosting and delivery,Expense,Cost of revenue,96000.00,0.00,96000.00,1
+5200,Payment processing fees,Expense,Cost of revenue,19284.10,0.00,19284.10,1
+6000,Salaries and wages,Expense,Operating expenses,1818600.00,0.00,1818600.00,2
+6050,Payroll taxes and benefits,Expense,Operating expenses,263170.00,0.00,263170.00,2
+6200,Marketing and advertising,Expense,Operating expenses,305500.00,0.00,305500.00,2
+6300,Software and subscriptions,Expense,Operating expenses,64820.00,0.00,64820.00,1
+6400,Rent and facilities,Expense,Operating expenses,194260.00,0.00,194260.00,2
+6500,Professional fees,Expense,Operating expenses,98500.00,0.00,98500.00,1
+6600,Travel and entertainment,Expense,Operating expenses,51170.00,0.00,51170.00,2
+6700,Depreciation and amortization,Expense,Operating expenses,39600.00,0.00,39600.00,1
+6800,Bad debt expense,Expense,Operating expenses,12000.00,0.00,12000.00,1
+6900,Other operating expenses,Expense,Operating expenses,2140.00,0.00,2140.00,1
+7000,Interest expense,Expense,Other income and expense,17500.00,0.00,17500.00,1
+7100,"Other income and expense, net",Other,Other income and expense,0.00,6250.00,-6250.00,1
+UNMAPPED,Not mapped yet,,,7812.35,0.00,7812.35,1
