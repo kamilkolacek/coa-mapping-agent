@@ -119,13 +119,13 @@ python3 -m coa_mapper data/your_trial_balance.csv --picks output/claude_picks.cs
 1. Open `output/review_queue.csv`. It lists every flagged account, largest balance first, with the pick, its score, a one-line reason and the flags. The flags are explained in the [README](README.md#review-flags).
 2. For each row, agree with the pick or correct it. To correct one, open `output/mapping.csv` and change `target_id` (and `target_name`, for your own reference) on that account's row. For a suspense account you've placed, fill in its `target_id`.
 3. Skim the rest of `mapping.csv` too. It's short work, and the first period's approval is what every later month relies on.
-4. When you're satisfied, approve:
+4. When you're satisfied, approve with your name:
 
 ```bash
-python3 -m coa_mapper approve output/mapping.csv
+python3 -m coa_mapper approve output/mapping.csv --by "Your Name"
 ```
 
-This saves the mapping to `data/approved_mappings.csv`. Rows with no target are not approved, so they come back next month.
+This saves the mapping to `data/approved_mappings.csv`, with the date and your name on every row, and adds a line for each account to `data/approval_log.csv` (new, changed or reconfirmed, with the previous target). Rows with no target are not approved, so they come back next month.
 
 Each run overwrites `output/`. To keep a month's results, copy the folder first, for example to `runs/2026-10-northbeam/`, or run with `--out runs/2026-10-northbeam`.
 
@@ -153,6 +153,8 @@ Every account you approved comes back at 1.00 with no flags. Only new accounts, 
 | `Warning: ... pick ... is not one of ...` | Claude picked a target outside that account's candidates, so the agent ignored it and kept the rule's pick. Review that account yourself |
 | Nothing has the `MATERIAL` flag | Add your entity to `data/materiality.csv` |
 | An approved account came back as `NEW_ACCOUNT` | Its name changed since it was approved. Check it, then approve again |
+| `the following arguments are required: --by` | Add your name to the approve command: `--by "Your Name"` |
+| An account name shows with a `'` in front in Excel | The agent escaped a name that starts with `=`, `+`, `-` or `@`, so it can't run as a formula. The name itself is unchanged |
 | No accuracy line in the output | Normal for your own data. The accuracy line only shows for the sample files, which have an answer key |
 
 ## 9. Before you use real data

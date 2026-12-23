@@ -5,10 +5,11 @@ mapped_tb.csv  one line per target account, plus an UNMAPPED line for accounts
 tieout.md      each check marked PASS or FAIL
 """
 import csv
-from datetime import date
+from datetime import datetime
 from pathlib import Path
 
 from .data import read_csv
+from .safe_csv import safe_row
 
 INCOME_STATEMENT = ("Revenue", "Expense", "Other")
 UNMAPPED = "UNMAPPED"
@@ -93,8 +94,8 @@ def write_mapped_tb(lines, path):
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         for l in lines:
-            w.writerow({**l, "debit": f"{l['debit']:.2f}", "credit": f"{l['credit']:.2f}",
-                        "balance": f"{l['balance']:.2f}"})
+            w.writerow(safe_row({**l, "debit": f"{l['debit']:.2f}", "credit": f"{l['credit']:.2f}",
+                                 "balance": f"{l['balance']:.2f}"}))
 
 
 def write_tieout(checks, rows, tb, path):
@@ -112,30 +113,66 @@ def write_tieout(checks, rows, tb, path):
     Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def approve(mapping_path, approved_path):
-    """Copy a reviewed mapping.csv into the approved mappings file.
+APPROVED_COLUMNS = ["entity_id", "account_number", "account_name", "target_id", "approved_on",
+                    "approved_by"]
+LOG_COLUMNS = ["approved_at", "approved_by", "entity_id", "account_number", "account_name",
+               "previous_target_id", "target_id", "action"]
+
+
+def approve(mapping_path, approved_path, approved_by):
+    """Copy a reviewed mapping.csv into the approved mappings file, and record
+    who approved it.
 
     Run this only after a person has worked through review_queue.csv and
     corrected mapping.csv. Rows with no target (suspense) are not approved.
-    Earlier approvals for other accounts are kept. Returns rows approved."""
+    Earlier approvals for other accounts are kept.
+
+    approved_by is the reviewer's name. It is saved on every approved row and
+    in approval_log.csv (next to the approved file), which gets one line per
+    account each time it is approved: new, changed (with the previous target)
+    or reconfirmed. The log is only ever added to. Returns rows approved."""
+    approved_by = (approved_by or "").strip()
+    if not approved_by:
+        raise ValueError("approve needs the reviewer's name, for example --by \"Jordan Lee\"")
     approved = {}
     if Path(approved_path).exists():
         approved = {(r["entity_id"], r["account_number"]): r for r in read_csv(approved_path)}
-    count = 0
+    now = datetime.now().replace(microsecond=0)
+    log = []
     for r in read_csv(mapping_path):
         if not r["target_id"]:
             continue
-        approved[(r["entity_id"], r["account_number"])] = {
+        key = (r["entity_id"], r["account_number"])
+        previous = approved.get(key, {}).get("target_id", "")
+        action = "new" if key not in approved else ("changed" if previous != r["target_id"] else "reconfirmed")
+        approved[key] = {
             "entity_id": r["entity_id"], "account_number": r["account_number"],
             "account_name": r["account_name"], "target_id": r["target_id"],
-            "approved_on": date.today().isoformat(),
+            "approved_on": now.date().isoformat(), "approved_by": approved_by,
         }
-        count += 1
+        log.append({"approved_at": now.isoformat(sep=" "), "approved_by": approved_by,
+                    "entity_id": r["entity_id"], "account_number": r["account_number"],
+                    "account_name": r["account_name"], "previous_target_id": previous,
+                    "target_id": r["target_id"], "action": action})
+
     Path(approved_path).parent.mkdir(parents=True, exist_ok=True)
     with open(approved_path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["entity_id", "account_number", "account_name",
-                                          "target_id", "approved_on"])
+        w = csv.DictWriter(f, fieldnames=APPROVED_COLUMNS, restval="")
         w.writeheader()
         for key in sorted(approved):
-            w.writerow(approved[key])
-    return count
+            w.writerow(safe_row({c: approved[key].get(c, "") for c in APPROVED_COLUMNS}))
+
+    log_path = approval_log_path(approved_path)
+    new_file = not log_path.exists()
+    with open(log_path, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=LOG_COLUMNS)
+        if new_file:
+            w.writeheader()
+        for row in log:
+            w.writerow(safe_row(row))
+    return len(log)
+
+
+def approval_log_path(approved_path):
+    """approval_log.csv sits in the same folder as the approved mappings file."""
+    return Path(approved_path).parent / "approval_log.csv"

@@ -65,7 +65,7 @@ class TestReuse(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             october = run(DATA_DIR / "source_tb_northbeam_2026-10.csv", tmp / "oct", PICKS, approved_path=None)
-            approve(tmp / "oct" / "mapping.csv", tmp / "approved.csv")
+            approve(tmp / "oct" / "mapping.csv", tmp / "approved.csv", "Test Reviewer")
             november = run(DATA_DIR / "source_tb_northbeam_2026-11.csv", tmp / "nov", PICKS,
                            approved_path=tmp / "approved.csv")
 
@@ -85,7 +85,7 @@ class TestReuse(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             run(DATA_DIR / "source_tb_kestrel_2026-10.csv", tmp, PICKS, approved_path=None)
-            count = approve(tmp / "mapping.csv", tmp / "approved.csv")
+            count = approve(tmp / "mapping.csv", tmp / "approved.csv", "Test Reviewer")
             approved = read_csv(tmp / "approved.csv")
         self.assertEqual(count, 38)                       # 39 accounts less the suspense account
         self.assertNotIn("9998", {r["account_number"] for r in approved})
@@ -94,7 +94,7 @@ class TestReuse(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             run(DATA_DIR / "source_tb_northbeam_2026-10.csv", tmp, PICKS, approved_path=None)
-            approve(tmp / "mapping.csv", tmp / "approved.csv")
+            approve(tmp / "mapping.csv", tmp / "approved.csv", "Test Reviewer")
             text = (tmp / "approved.csv").read_text().replace("Chase Savings", "Old Savings Name")
             (tmp / "approved.csv").write_text(text)
             result = run(DATA_DIR / "source_tb_northbeam_2026-11.csv", tmp / "nov", None,

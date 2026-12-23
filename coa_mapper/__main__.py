@@ -4,8 +4,8 @@ Map a trial balance (writes output/):
     python3 -m coa_mapper data/source_tb_northbeam_2026-10.csv
     python3 -m coa_mapper data/source_tb_northbeam_2026-10.csv --picks output/claude_picks.csv
 
-Approve a reviewed mapping, so next period reuses it:
-    python3 -m coa_mapper approve output/mapping.csv
+Approve a reviewed mapping, so next period reuses it (your name is recorded):
+    python3 -m coa_mapper approve output/mapping.csv --by "Your Name"
 """
 import argparse
 import sys
@@ -13,17 +13,23 @@ from collections import Counter
 
 from .agent import OUTPUT_DIR, run
 from .match import APPROVED_FILE, accuracy
-from .rollup import approve
+from .rollup import approval_log_path, approve
 
 
 def main(argv):
     if argv and argv[0] == "approve":
         p = argparse.ArgumentParser(prog="python3 -m coa_mapper approve")
         p.add_argument("mapping", help="a reviewed mapping.csv")
+        p.add_argument("--by", required=True, help="the reviewer's name, recorded with every approval")
         p.add_argument("--approved", default=APPROVED_FILE, help="approved mappings file to update")
         a = p.parse_args(argv[1:])
-        n = approve(a.mapping, a.approved)
-        print(f"Approved {n} mappings into {a.approved}")
+        try:
+            n = approve(a.mapping, a.approved, a.by)
+        except ValueError as err:
+            print(f"Not approved: {err}")
+            return 1
+        print(f"Approved {n} mappings by {a.by.strip()} into {a.approved}")
+        print(f"Logged in {approval_log_path(a.approved)}")
         return 0
 
     p = argparse.ArgumentParser(prog="python3 -m coa_mapper")

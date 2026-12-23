@@ -128,13 +128,14 @@ with its picks.
 **Step 4. Work the review queue.** Open `output/review_queue.csv`. For each row, approve, override
 or reject the pick (see section 6).
 
-**Step 5. Approve.**
+**Step 5. Approve, with your name.**
 
 ```bash
-python3 -m coa_mapper approve output/mapping.csv
+python3 -m coa_mapper approve output/mapping.csv --by "Your Name"
 ```
 
-Every account with a target is saved to `data/approved_mappings.csv`.
+Every account with a target is saved to `data/approved_mappings.csv` with the date and your name,
+and each approval is added to `data/approval_log.csv`.
 
 **Step 6. Keep a copy.** Each run overwrites `output/`. Copy it to a dated folder, such as
 `runs/2026-10-northbeam/`, before you map the next entity.
@@ -255,7 +256,7 @@ flowchart LR
 | Map a trial balance | `python3 -m coa_mapper data/your_trial_balance.csv` |
 | Map with Claude Code's picks | `python3 -m coa_mapper data/your_trial_balance.csv --picks output/claude_picks.csv` |
 | Save results to another folder | add `--out runs/2026-10-entity` |
-| Approve a reviewed mapping | `python3 -m coa_mapper approve output/mapping.csv` |
+| Approve a reviewed mapping | `python3 -m coa_mapper approve output/mapping.csv --by "Your Name"` |
 | Run the tests | `python3 -m unittest discover tests -v` |
 
 | Output file | What's in it |

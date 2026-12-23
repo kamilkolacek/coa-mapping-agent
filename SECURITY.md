@@ -41,7 +41,7 @@ than guarantees.
 |---|---|
 | Where it runs | Locally, on your computer. The Python code makes no network calls and needs no API key. |
 | What it reads | The CSV files you point it at: a trial balance, your group chart, number ranges, materiality and synonyms. |
-| What it writes | Files in `output/` (or the folder you choose) and, when you approve, `data/approved_mappings.csv`. Nothing else. |
+| What it writes | Files in `output/` (or the folder you choose) and, when you approve, `data/approved_mappings.csv` and `data/approval_log.csv`. Nothing else. |
 | Ledgers and ERPs | Never connected, never written to. The agent produces a mapping for a person to approve; posting anything is up to you. |
 | What Claude Code sees | When you run `/map-review`, Claude Code reads `output/candidates.csv` and `data/target_coa.csv`. That means account numbers, account names, balances and entity names are sent to Anthropic's model as part of your Claude Code session, under your Claude account's terms. The rules-only run (`python3 -m coa_mapper ...` without `/map-review`) sends nothing anywhere. |
 
@@ -49,7 +49,8 @@ than guarantees.
 
 - **This repo is public.** Don't commit real trial balances, client charts of accounts, approved
   mappings, review queues or any file from `output/`. `output/` is already in `.gitignore`;
-  `data/approved_mappings.csv` is not, so check `git status` before every commit.
+  `data/approved_mappings.csv` and `data/approval_log.csv` are not, so check `git status` before
+  every commit.
 - Keep real files in a private copy of the repo, or outside the repo folder, and point the
   commands at them.
 - Before sending client data through `/map-review`, check that your engagement terms allow
@@ -61,12 +62,17 @@ than guarantees.
 
 ## Known limitations
 
-- **Spreadsheet formulas in account names.** Output CSVs copy account names as they are. A name
-  that starts with `=`, `+`, `-` or `@` could run as a formula when the file opens in Excel.
-  Only load trial balances from systems you trust, until the output is escaped.
+- **Spreadsheet formulas in account names: handled.** Every CSV the agent writes escapes a text
+  cell that starts with `=`, `+`, `-`, `@`, a tab or a carriage return by adding a leading
+  apostrophe, so Excel or Google Sheets shows it as text instead of running it. Numbers, such as
+  negative balances, are left alone. `output/claude_picks.csv` is written by Claude Code, not the
+  agent; `/map-review` tells it not to start a reason with those characters.
 - **Instructions hidden in data.** An account name could contain text that tries to steer
   Claude during `/map-review`. Claude can only pick from each account's own three candidates,
   never maps suspense accounts, and every pick goes through the review queue and a person's
   approval, so a manipulated pick is visible and isn't posted anywhere.
-- **The approval step doesn't check identity.** `python3 -m coa_mapper approve` records the
-  date but not who approved. Keep your own sign-off record, such as a close checklist.
+- **Approvals record who approved, but don't verify it.** `python3 -m coa_mapper approve` needs
+  `--by "Name"` and saves that name and the date on every approved row. Each approval is also added
+  to `approval_log.csv` (new, changed with the previous target, or reconfirmed). The name is typed,
+  not checked against a login, and the log is a plain file anyone with access to the folder can
+  edit. For audit evidence, keep the folder access-controlled and keep your own close sign-off.

@@ -15,6 +15,19 @@ tagged yet; 0.1.0 below is the proposed first release.
   the next month, who should review, the audit trail and its gaps, and when to escalate.
 - Step-by-step guide in `docs/GUIDE.md`, with five flow charts that render on GitHub, and a 7-page
   PDF copy in `docs/COA_Mapping_Agent_Guide.pdf` for sharing or uploading.
+- `data/approval_log.csv`: one line for every account each time it's approved, with the time, who
+  approved it, the previous and new target, and whether it was new, changed or reconfirmed. The
+  agent only ever adds to it.
+
+### Changed
+
+- `python3 -m coa_mapper approve` now needs `--by "Name"` and saves the reviewer's name on every
+  row of `data/approved_mappings.csv` (new `approved_by` column).
+
+### Security
+
+- Every CSV the agent writes now escapes text that starts with `=`, `+`, `-`, `@`, a tab or a
+  carriage return, so an account name can't run as a spreadsheet formula. Numbers are unchanged.
 
 ## [0.1.0] - 2026-12-23
 

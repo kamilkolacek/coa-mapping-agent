@@ -17,7 +17,8 @@ You are the judgment step of coa-mapping-agent. Read CLAUDE.md first.
    - Rate yourself: `high` if any controller would agree, `medium` if it is a policy
      call or two candidates could both be right, `low` if you are guessing or the best
      target isn't among the candidates.
-   - Write a one-line reason a reviewer can check. No commas inside the reason.
+   - Write a one-line reason a reviewer can check. No commas inside the reason, and don't start it
+     with =, +, - or @ (a spreadsheet would read that as a formula).
 4. Write `output/claude_picks.csv` with the header
    `entity_id,account_number,account_name,pick,rating,reason` and one row per account.
    Keep account numbers exactly as written (Kestrel's start with 0).

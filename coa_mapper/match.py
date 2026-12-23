@@ -17,6 +17,7 @@ import re
 from pathlib import Path
 
 from .data import DATA_DIR, read_csv
+from .safe_csv import safe_row
 
 # Scores from the spec.
 APPROVED_SCORE = 1.00
@@ -354,7 +355,7 @@ def write_mapping(rows, path):
         w = csv.DictWriter(f, fieldnames=MAPPING_COLUMNS)
         w.writeheader()
         for r in rows:
-            w.writerow({**r, "flags": ";".join(r["flags"]), "balance": f"{r['balance']:.2f}"})
+            w.writerow(safe_row({**r, "flags": ";".join(r["flags"]), "balance": f"{r['balance']:.2f}"}))
 
 
 def write_review_queue(rows, path):
@@ -374,9 +375,9 @@ def write_candidates(rows, candidates, path):
             if r["method"] == "suspense":
                 continue
             for rank, c in enumerate(candidates[(r["entity_id"], r["account_number"])], start=1):
-                w.writerow([r["entity_id"], r["account_number"], r["account_name"], r["source_type"],
-                            f"{r['balance']:.2f}", r["confidence"], rank, c["target_id"],
-                            c["target_name"], c["score"]])
+                w.writerow(safe_row([r["entity_id"], r["account_number"], r["account_name"], r["source_type"],
+                                     f"{r['balance']:.2f}", r["confidence"], rank, c["target_id"],
+                                     c["target_name"], c["score"]]))
 
 
 # ---------------------------------------------------------------- answer key
