@@ -34,13 +34,17 @@ Split of work:
 ```
 coa_mapper/          the Python package
   data.py            load the CSVs into lists of dicts (stage 1)
+  match.py           rule matching, scores and review flags (stage 2)
 tests/               unittest tests, one file per stage
 data/                sample data: target chart, source trial balances, ranges, answer key
+  synonyms.csv       general accounting glossary (UK and US terms), not answers
+  materiality.csv    each entity's materiality level, for the MATERIAL flag
 output/              files the agent writes (not committed)
 ```
 
 ## Commands
 
 ```bash
-python3 -m unittest discover tests -v     # run all tests
+python3 -m unittest discover tests -v                          # run all tests
+python3 -m coa_mapper.match data/source_tb_northbeam_2026-10.csv   # rules only
 ```
