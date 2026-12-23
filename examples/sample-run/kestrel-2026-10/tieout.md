@@ -11,4 +11,4 @@ Not mapped yet (a person must place these before the close):
 
 - 9998 Suspense Account: 1,920.00
 
-17 of 39 accounts are in review_queue.csv.
+5 of 39 accounts are in review_queue.csv.

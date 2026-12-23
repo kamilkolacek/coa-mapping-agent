@@ -1,5 +1,5 @@
 entity_id,account_number,account_name,source_type,balance,target_id,target_name,confidence,method,reason,flags
-KML,0030,Office Equipment and Fixtures,Asset,84500.00,1500,Property and equipment,0.85,claude,Claude Code (high): Office equipment and fixtures are property and equipment at cost,MATERIAL
+KML,0030,Office Equipment and Fixtures,Asset,84500.00,1500,Property and equipment,0.85,claude,Claude Code (high): Office equipment and fixtures are property and equipment at cost,
 KML,0031,Office Equipment Depreciation,Asset,-38200.00,1550,Accumulated depreciation,0.85,claude,Claude Code (high): A credit balance in the asset range is accumulated depreciation not the expense,
 KML,0050,Motor Vehicles,Asset,42000.00,1500,Property and equipment,0.85,claude,Claude Code (high): Vehicles are property and equipment at cost,
 KML,0051,Motor Vehicles Depreciation,Asset,-21000.00,1550,Accumulated depreciation,0.85,claude,Claude Code (high): A credit balance in the asset range is accumulated depreciation not the expense,
@@ -7,25 +7,25 @@ KML,1100,Trade Debtors,Asset,512640.75,1100,Accounts receivable,0.95,exact,Name 
 KML,1103,Prepayments,Asset,18900.00,1300,Prepaid expenses,0.95,exact,Name matches 'Prepaid expenses' (directly or via the synonym list),
 KML,1104,Accrued Income,Asset,46250.00,1200,Unbilled receivables,0.95,exact,Name matches 'Unbilled receivables' (directly or via the synonym list),
 KML,1200,Bank Current Account,Asset,-12480.33,1000,Cash and cash equivalents,0.75,claude,Claude Code (high): A UK current account is cash at bank; it is overdrawn so the credit balance needs a look,SIGN;LOW_CONFIDENCE
-KML,1210,Bank Deposit Account,Asset,400000.00,1000,Cash and cash equivalents,0.85,claude,Claude Code (high): A UK deposit account is cash at bank,MATERIAL
+KML,1210,Bank Deposit Account,Asset,400000.00,1000,Cash and cash equivalents,0.85,claude,Claude Code (high): A UK deposit account is cash at bank,
 KML,1230,Petty Cash,Asset,450.00,1000,Cash and cash equivalents,0.85,claude,Claude Code (high): Petty cash is cash,
 KML,2100,Trade Creditors,Liability,-96320.18,2000,Accounts payable,0.95,exact,Name matches 'Accounts payable' (directly or via the synonym list),
 KML,2109,Accruals,Liability,-38750.00,2100,Accrued expenses,0.95,exact,Name matches 'Accrued expenses' (directly or via the synonym list),
 KML,2110,Deferred Income,Liability,-88000.00,2200,Deferred revenue,0.95,exact,Name matches 'Deferred revenue' (directly or via the synonym list),
 KML,2200,VAT Liability,Liability,-41236.90,2300,Sales tax payable,0.85,claude,Claude Code (high): VAT owed is sales tax payable not deferred revenue,
 KML,2210,PAYE and NIC Payable,Liability,-29880.00,2150,Accrued payroll and benefits,0.85,claude,Claude Code (high): PAYE and national insurance withheld from pay are payroll withholdings owed,
-KML,2230,Corporation Tax,Liability,-54000.00,2350,Income taxes payable,0.86,similarity,Closest name and description among same-type accounts (similarity 0.86),MATERIAL
-KML,2300,Bank Loan,Liability,-150000.00,2600,Long-term debt,0.85,claude,Claude Code (high): A bank loan is long-term debt,MATERIAL
+KML,2230,Corporation Tax,Liability,-54000.00,2350,Income taxes payable,0.86,similarity,Closest name and description among same-type accounts (similarity 0.86),
+KML,2300,Bank Loan,Liability,-150000.00,2600,Long-term debt,0.85,claude,Claude Code (high): A bank loan is long-term debt,
 KML,3000,Ordinary Shares,Equity,-100000.00,3000,Paid-in capital,0.95,exact,Name matches 'Paid-in capital' (directly or via the synonym list),
 KML,3200,Profit and Loss Account,Equity,-75291.12,3100,Retained earnings,0.95,exact,Name matches 'Retained earnings' (directly or via the synonym list),
-KML,4000,Sales - Advertising,Revenue,-2180400.00,4100,Advertising revenue,0.85,claude,Claude Code (high): Advertising sales are advertising revenue,MATERIAL
-KML,4010,Sales - Licensing,Revenue,-615000.00,4200,Licensing revenue,0.85,claude,Claude Code (high): Licensing sales are licensing revenue,MATERIAL
+KML,4000,Sales - Advertising,Revenue,-2180400.00,4100,Advertising revenue,0.85,claude,Claude Code (high): Advertising sales are advertising revenue,
+KML,4010,Sales - Licensing,Revenue,-615000.00,4200,Licensing revenue,0.85,claude,Claude Code (high): Licensing sales are licensing revenue,
 KML,4900,Other Income,Revenue,-12600.00,7100,"Other income and expense, net",0.85,similarity,Closest name and description among same-type accounts (similarity 0.85),TYPE_MISMATCH
-KML,5000,Cost of Sales - Production,Expense,940000.00,5000,Content costs and royalties,0.85,claude,Claude Code (high): Production costs in cost of sales are content costs,MATERIAL
-KML,6201,Advertising,Expense,88300.00,6200,Marketing and advertising,0.85,claude,Claude Code (high): Advertising in the expense range is marketing spend not revenue,MATERIAL
-KML,7000,Gross Wages,Expense,820000.00,6000,Salaries and wages,0.85,claude,Claude Code (high): Gross wages are salaries and wages,MATERIAL
-KML,7006,Employers NI,Expense,98400.00,6050,Payroll taxes and benefits,0.85,claude,Claude Code (high): Employer national insurance is an employer payroll tax,MATERIAL
-KML,7010,Directors' Remuneration,Expense,210000.00,6000,Salaries and wages,0.85,claude,Claude Code (high): Director pay is in salaries and wages per the target description,MATERIAL
+KML,5000,Cost of Sales - Production,Expense,940000.00,5000,Content costs and royalties,0.85,claude,Claude Code (high): Production costs in cost of sales are content costs,
+KML,6201,Advertising,Expense,88300.00,6200,Marketing and advertising,0.85,claude,Claude Code (high): Advertising in the expense range is marketing spend not revenue,
+KML,7000,Gross Wages,Expense,820000.00,6000,Salaries and wages,0.85,claude,Claude Code (high): Gross wages are salaries and wages,
+KML,7006,Employers NI,Expense,98400.00,6050,Payroll taxes and benefits,0.85,claude,Claude Code (high): Employer national insurance is an employer payroll tax,
+KML,7010,Directors' Remuneration,Expense,210000.00,6000,Salaries and wages,0.85,claude,Claude Code (high): Director pay is in salaries and wages per the target description,
 KML,7100,Rent,Expense,96000.00,6400,Rent and facilities,0.83,similarity,Closest name and description among same-type accounts (similarity 0.83),MATERIAL
 KML,7200,Electricity,Expense,11840.00,6400,Rent and facilities,0.85,claude,Claude Code (high): The target description lists electricity under rent and facilities,
 KML,7400,Travelling,Expense,24300.00,6600,Travel and entertainment,0.83,similarity,Closest name and description among same-type accounts (similarity 0.83),
@@ -36,5 +36,5 @@ KML,7601,Audit and Accountancy,Expense,31000.00,6500,Professional fees,0.85,clau
 KML,7900,Bank Interest Charges,Expense,9750.00,7000,Interest expense,0.85,claude,Claude Code (high): Interest charged by the bank is interest expense not a bank fee,
 KML,7906,Exchange Rate Variance,Expense,3412.18,7100,"Other income and expense, net",0.85,claude,Claude Code (high): Exchange gains and losses are non-operating other income and expense,TYPE_MISMATCH
 KML,8000,Depreciation,Expense,18900.00,6700,Depreciation and amortization,0.85,similarity,Closest name and description among same-type accounts (similarity 0.85),
-KML,8200,Corporation Tax Charge,Expense,54000.00,8000,Income tax expense,0.85,claude,Claude Code (high): Corporation tax charge is UK income tax expense,MATERIAL
+KML,8200,Corporation Tax Charge,Expense,54000.00,8000,Income tax expense,0.85,claude,Claude Code (high): Corporation tax charge is UK income tax expense,
 KML,9998,Suspense Account,Suspense,1920.00,,,0.0,suspense,Suspense-style account: never mapped automatically,SUSPENSE

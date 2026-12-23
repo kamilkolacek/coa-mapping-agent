@@ -11,4 +11,4 @@ Not mapped yet (a person must place these before the close):
 
 - 6900 Ask My Accountant: 7,812.35
 
-20 of 51 accounts are in review_queue.csv.
+9 of 51 accounts are in review_queue.csv.

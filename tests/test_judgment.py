@@ -50,6 +50,18 @@ class TestJudgmentStep(unittest.TestCase):
                 if ANSWER_KEY[key]["must_flag"] == "Y":
                     self.assertIn(key, queue, f"{r['account_name']} is not in the review queue")
 
+    def test_material_skips_high_confidence_picks(self):
+        """A big balance gets MATERIAL only when the pick scores under 0.85:
+        Host Royalties ($1.71M, high pick at 0.85) is left out, while
+        Podcast Catalog Rights ($1.25M, medium pick at 0.70) stays in."""
+        for name in OCTOBER:
+            for r in map_with_picks(name)[0]:
+                if r["confidence"] >= 0.85:
+                    self.assertNotIn("MATERIAL", r["flags"], r["account_name"])
+        rows = {r["account_number"]: r for r in map_with_picks(OCTOBER[0])[0]}
+        self.assertNotIn("MATERIAL", rows["5000"]["flags"])
+        self.assertIn("MATERIAL", rows["1600"]["flags"])
+
     def test_review_queue_is_largest_balance_first(self):
         rows = map_with_picks(OCTOBER[0])[0]
         with tempfile.TemporaryDirectory() as tmp:

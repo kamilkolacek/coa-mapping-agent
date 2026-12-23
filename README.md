@@ -105,7 +105,7 @@ To skip Claude and use the saved picks instead: `python3 -m coa_mapper data/sour
 | 6900 Ask My Accountant | 7,812.35 | not mapped | 0.00 | SUSPENSE | Suspense-style account: never mapped automatically |
 | 6110 Promo Swaps | -4,500.00 | 6200 Marketing and advertising | 0.60 | SIGN, LOW_CONFIDENCE | Promotional swaps are a marketing program; the credit balance is unusual for an expense and should be checked |
 
-In the first month the queue is long (20 of 51 Northbeam accounts, 17 of 39 Kestrel), because every large balance a person hasn't approved yet gets the `MATERIAL` flag. Once the first mapping is approved, that drops to new and renamed accounts only (2 of 52 in November).
+In the first month the queue holds 9 of 51 Northbeam accounts and 5 of 39 Kestrel accounts. A large balance gets the `MATERIAL` flag only when the pick scores under 0.85, so a $1.25M catalog with a judgment call comes back while a $1.71M royalties account Claude is sure about doesn't. Once the first mapping is approved, the queue drops to new and renamed accounts only (2 of 52 in November).
 
 Full outputs for both companies and for November are in [`examples/sample-run/`](examples/sample-run/).
 
@@ -171,7 +171,7 @@ The agent never matches on account number alone. The number is used only to look
 | `TYPE_MISMATCH` | Source and target types differ, or an operating account lands in non-operating other income and expense |
 | `SIGN` | Balance on the wrong side, such as an overdrawn bank account |
 | `SUSPENSE` | Suspense-style account, left unmapped |
-| `MATERIAL` | Balance over the entity's [materiality level](data/materiality.csv), not yet approved, and not an exact name match |
+| `MATERIAL` | Balance over the entity's [materiality level](data/materiality.csv), not yet approved, and scored under 0.85 (exact name matches and high-confidence picks are skipped) |
 | `NEW_ACCOUNT` | The entity has approved mappings, and this account isn't one of them (new or renamed) |
 
 A reviewer clears the queue and signs off the whole mapping once for the first period. After that, only new or changed accounts come back. Approved accounts carry no flags.
@@ -194,7 +194,7 @@ All written to `output/` (or the folder you give with `--out`):
 
 ## Tests
 
-30 tests with Python's built-in `unittest`, run with `python3 -m unittest discover tests -v`:
+31 tests with Python's built-in `unittest`, run with `python3 -m unittest discover tests -v`:
 
 1. Each sample trial balance balances.
 2. Every source account appears exactly once in `mapping.csv`.
@@ -205,7 +205,7 @@ All written to `output/` (or the folder you give with `--out`):
 7. November reuses October's approved mappings at 1.00 and flags only the new account.
 8. Hand-checked three-account examples for loading, matching and roll-up, which you can follow on paper.
 
-Plus checks that renumbering accounts doesn't change any pick, that Claude's picks outside the candidates or on suspense accounts are ignored, that a renamed account comes back for review, and that the tie-out catches a balance sheet account moved to the income statement.
+Plus checks that renumbering accounts doesn't change any pick, that `MATERIAL` skips high-confidence picks, that Claude's picks outside the candidates or on suspense accounts are ignored, that a renamed account comes back for review, and that the tie-out catches a balance sheet account moved to the income statement.
 
 ---
 

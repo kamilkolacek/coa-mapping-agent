@@ -25,6 +25,7 @@ SIMILARITY_LOW, SIMILARITY_HIGH = 0.50, 0.89
 TYPE_PENALTY = 0.30
 SIGN_PENALTY = 0.10
 REVIEW_BELOW = 0.80        # LOW_CONFIDENCE under this score
+HIGH_CONFIDENCE = 0.85     # a high-confidence pick; MATERIAL skips picks at or above this
 CLOSE_CALL_GAP = 0.10      # CLOSE_CALL when the top two are this close
 
 SUSPENSE_WORDS = ["suspense", "ask my accountant", "uncategorized", "uncategorised"]
@@ -244,10 +245,13 @@ def add_flags(row, account, target, approved, materiality):
         flags.append("SIGN")
     if row["confidence"] < REVIEW_BELOW:
         flags.append("LOW_CONFIDENCE")
-    # MATERIAL: a big balance that no person has approved, and that wasn't an
-    # exact or synonym name match (those don't need a second look for size alone).
+    # MATERIAL: a big balance that no person has approved and that the agent
+    # isn't highly confident about. Exact name matches and high-confidence picks
+    # (0.85 and up, after penalties) don't need a second look for size alone.
     limit = materiality.get(account["entity_id"])
-    if limit is not None and abs(account["balance"]) >= limit and row["method"] not in ("approved", "exact"):
+    if (limit is not None and abs(account["balance"]) >= limit
+            and row["method"] not in ("approved", "exact")
+            and row["confidence"] < HIGH_CONFIDENCE):
         flags.append("MATERIAL")
     # NEW_ACCOUNT: only once this entity has approved mappings (not the first period).
     entity_has_history = any(e == account["entity_id"] for e, _ in approved)
@@ -272,7 +276,7 @@ def map_trial_balance(tb, targets, synonyms=None, approved=None, materiality=Non
 # ---------------------------------------------------------------- Claude Code's picks
 
 # Score for each rating Claude Code gives its own pick (from the spec).
-CLAUDE_SCORES = {"high": 0.85, "medium": 0.70, "low": 0.50}
+CLAUDE_SCORES = {"high": HIGH_CONFIDENCE, "medium": 0.70, "low": 0.50}
 
 
 def load_picks(path):
