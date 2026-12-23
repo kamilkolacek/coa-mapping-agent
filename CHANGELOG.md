@@ -8,7 +8,13 @@ tagged yet; 0.1.0 below is the proposed first release.
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- `HUMAN_IN_THE_LOOP.md`: who decides what, what the agent never does on its own, each review flag
+  and the 0.85 cutoff, how a reviewer approves, overrides or rejects a pick, how approvals carry to
+  the next month, who should review, the audit trail and its gaps, and when to escalate.
+- Step-by-step guide in `docs/GUIDE.md`, with five flow charts that render on GitHub, and a 7-page
+  PDF copy in `docs/COA_Mapping_Agent_Guide.pdf` for sharing or uploading.
 
 ## [0.1.0] - 2026-12-23
 
