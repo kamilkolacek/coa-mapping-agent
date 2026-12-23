@@ -1,0 +1,40 @@
+entity_id,entity_name,period_end,currency,account_number,account_name,debit,credit
+KML,Kestrel Media Ltd,2026-10-31,GBP,0030,Office Equipment and Fixtures,84500.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,0031,Office Equipment Depreciation,0.00,38200.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,0050,Motor Vehicles,42000.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,0051,Motor Vehicles Depreciation,0.00,21000.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,1100,Trade Debtors,512640.75,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,1103,Prepayments,18900.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,1104,Accrued Income,46250.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,1200,Bank Current Account,0.00,12480.33
+KML,Kestrel Media Ltd,2026-10-31,GBP,1210,Bank Deposit Account,400000.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,1230,Petty Cash,450.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,2100,Trade Creditors,0.00,96320.18
+KML,Kestrel Media Ltd,2026-10-31,GBP,2109,Accruals,0.00,38750.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,2110,Deferred Income,0.00,88000.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,2200,VAT Liability,0.00,41236.90
+KML,Kestrel Media Ltd,2026-10-31,GBP,2210,PAYE and NIC Payable,0.00,29880.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,2230,Corporation Tax,0.00,54000.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,2300,Bank Loan,0.00,150000.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,3000,Ordinary Shares,0.00,100000.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,3200,Profit and Loss Account,0.00,75291.12
+KML,Kestrel Media Ltd,2026-10-31,GBP,4000,Sales - Advertising,0.00,2180400.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,4010,Sales - Licensing,0.00,615000.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,4900,Other Income,0.00,12600.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,5000,Cost of Sales - Production,940000.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,6201,Advertising,88300.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,7000,Gross Wages,820000.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,7006,Employers NI,98400.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,7010,Directors' Remuneration,210000.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,7100,Rent,96000.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,7200,Electricity,11840.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,7400,Travelling,24300.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,7500,Office Stationery,3215.60,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,7502,Telephone and Internet,14880.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,7600,Legal Fees,22500.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,7601,Audit and Accountancy,31000.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,7900,Bank Interest Charges,9750.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,7906,Exchange Rate Variance,3412.18,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,8000,Depreciation,18900.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,8200,Corporation Tax Charge,54000.00,0.00
+KML,Kestrel Media Ltd,2026-10-31,GBP,9998,Suspense Account,1920.00,0.00

@@ -1,0 +1,13 @@
+entity_id,range_start,range_end,account_type
+NBA,1000,1999,Asset
+NBA,2000,2999,Liability
+NBA,3000,3999,Equity
+NBA,4000,4999,Revenue
+NBA,5000,6999,Expense
+NBA,7000,7999,Other
+KML,0000,1999,Asset
+KML,2000,2999,Liability
+KML,3000,3999,Equity
+KML,4000,4999,Revenue
+KML,5000,8999,Expense
+KML,9000,9999,Suspense

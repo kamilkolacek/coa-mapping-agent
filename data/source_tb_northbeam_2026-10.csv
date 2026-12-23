@@ -1,0 +1,52 @@
+entity_id,entity_name,period_end,currency,account_number,account_name,debit,credit
+NBA,Northbeam Audio LLC,2026-10-31,USD,1010,Chase Operating Checking,412350.18,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,1020,Chase Savings,250000.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,1030,Stripe Clearing,18422.55,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,1200,Accounts Receivable,684210.40,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,1210,Allowance for Bad Debts,0.00,32000.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,1300,Prepaid Insurance,14800.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,1310,Prepaid Software,22150.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,1320,Employee Advances,3500.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,1500,Computer Equipment,96400.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,1510,Studio Equipment,188750.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,1590,Accum Depr - Equipment,0.00,121330.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,1600,Podcast Catalog Rights,1250000.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,1700,Security Deposits,25000.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,2000,Accounts Payable,0.00,143880.27
+NBA,Northbeam Audio LLC,2026-10-31,USD,2100,Credit Card - Amex,0.00,18640.92
+NBA,Northbeam Audio LLC,2026-10-31,USD,2200,Accrued Liabilities,0.00,61500.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,2210,Accrued Wages,0.00,84300.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,2220,Accrued PTO,0.00,41775.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,2300,Deferred Sponsorship Revenue,0.00,215000.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,2400,Sales Tax Payable,0.00,3912.44
+NBA,Northbeam Audio LLC,2026-10-31,USD,2500,Host Royalties Payable,0.00,176420.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,2700,SBA Loan,0.00,350000.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,3000,Members' Capital,0.00,800000.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,3100,Members' Distributions,120000.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,3900,Retained Earnings,0.00,160285.05
+NBA,Northbeam Audio LLC,2026-10-31,USD,4000,Sponsorship Revenue,0.00,3420000.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,4010,Programmatic Ad Revenue,0.00,1184550.30
+NBA,Northbeam Audio LLC,2026-10-31,USD,4100,Premium Subscriptions,0.00,642880.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,4200,Content Licensing Income,0.00,275000.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,4900,Merch Sales,0.00,48215.60
+NBA,Northbeam Audio LLC,2026-10-31,USD,5000,Host Royalties,1710000.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,5100,Hosting - Megaphone,96000.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,5200,Stripe Fees,19284.10,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,6000,Salaries & Wages,1580000.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,6010,Payroll Taxes,120870.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,6020,Health Insurance,142300.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,6030,Contractors - Editors,238600.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,6100,Facebook Ads,310000.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,6110,Promo Swaps,0.00,4500.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,6200,Software Subscriptions,64820.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,6300,Rent,180000.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,6310,Utilities,14260.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,6400,Legal & Accounting,98500.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,6500,Travel,41300.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,6510,Meals,9870.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,6600,Depreciation Expense,39600.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,6700,Bad Debt,12000.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,6800,Bank Charges,2140.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,6900,Ask My Accountant,7812.35,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,7000,Interest Expense,17500.00,0.00
+NBA,Northbeam Audio LLC,2026-10-31,USD,7100,Interest Income,0.00,6250.00

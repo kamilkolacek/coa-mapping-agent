@@ -1,0 +1,48 @@
+account_id,account_name,account_type,fs_line,normal_balance,description
+1000,Cash and cash equivalents,Asset,Current assets,Debit,"Bank, savings, petty cash, money-market and payment processor balances"
+1100,Accounts receivable,Asset,Current assets,Debit,Billed amounts owed by customers (trade debtors)
+1150,Allowance for doubtful accounts,Asset,Current assets,Credit,Contra asset: reserve against receivables
+1200,Unbilled receivables,Asset,Current assets,Debit,Revenue earned but not yet invoiced (accrued income)
+1300,Prepaid expenses,Asset,Current assets,Debit,"Insurance, software and other costs paid in advance (prepayments)"
+1350,Other current assets,Asset,Current assets,Debit,"Employee advances, deposits due within a year, other"
+1400,Content assets,Asset,Non-current assets,Debit,"Capitalized licensed and produced content, catalog rights"
+1500,Property and equipment,Asset,Non-current assets,Debit,"Computers, studio and office equipment, fixtures, vehicles at cost"
+1550,Accumulated depreciation,Asset,Non-current assets,Credit,Contra asset: depreciation of property and equipment
+1600,Intangible assets,Asset,Non-current assets,Debit,"Trademarks, customer lists, software (not content)"
+1650,Accumulated amortization,Asset,Non-current assets,Credit,Contra asset: amortization of intangible assets
+1700,Goodwill,Asset,Non-current assets,Debit,Goodwill from acquisitions
+1800,Operating lease right-of-use assets,Asset,Non-current assets,Debit,ASC 842 right-of-use assets
+1900,Other non-current assets,Asset,Non-current assets,Debit,Security deposits and other long-term assets
+2000,Accounts payable,Liability,Current liabilities,Credit,"Amounts owed to vendors (trade creditors), corporate card balances"
+2100,Accrued expenses,Liability,Current liabilities,Credit,Expenses incurred not yet invoiced (accruals)
+2150,Accrued payroll and benefits,Liability,Current liabilities,Credit,"Wages, PTO, payroll taxes and withholdings owed"
+2200,Deferred revenue,Liability,Current liabilities,Credit,Cash billed or received before revenue is earned (deferred income)
+2300,Sales tax payable,Liability,Current liabilities,Credit,"Sales tax, VAT and GST collected and owed"
+2350,Income taxes payable,Liability,Current liabilities,Credit,Corporate income tax owed
+2400,Content liabilities,Liability,Current liabilities,Credit,Royalties and license fees owed to content owners and creators
+2500,Operating lease liabilities,Liability,Non-current liabilities,Credit,ASC 842 lease liabilities
+2600,Long-term debt,Liability,Non-current liabilities,Credit,"Bank loans, term loans, notes payable"
+2700,Other liabilities,Liability,Non-current liabilities,Credit,Other long-term liabilities
+3000,Paid-in capital,Equity,Equity,Credit,"Common stock, share capital, members' capital and APIC"
+3100,Retained earnings,Equity,Equity,Credit,Accumulated profits less distributions and dividends
+4000,Subscription revenue,Revenue,Revenue,Credit,Paid memberships and premium subscriptions
+4100,Advertising revenue,Revenue,Revenue,Credit,"Ad sales, sponsorships, programmatic ads"
+4200,Licensing revenue,Revenue,Revenue,Credit,Fees for licensing content to third parties
+4900,Other revenue,Revenue,Revenue,Credit,Merchandise and other operating revenue
+5000,Content costs and royalties,Expense,Cost of revenue,Debit,"Content amortization, creator royalties, production costs"
+5100,Hosting and delivery,Expense,Cost of revenue,Debit,"Streaming, CDN and podcast hosting platforms"
+5200,Payment processing fees,Expense,Cost of revenue,Debit,Card and payment processor fees
+6000,Salaries and wages,Expense,Operating expenses,Debit,"Employee and director pay, contract labor"
+6050,Payroll taxes and benefits,Expense,Operating expenses,Debit,"Employer payroll taxes, national insurance, health and other benefits"
+6100,Stock-based compensation,Expense,Operating expenses,Debit,Equity compensation expense
+6200,Marketing and advertising,Expense,Operating expenses,Debit,"Paid media, promotions and marketing programs"
+6300,Software and subscriptions,Expense,Operating expenses,Debit,SaaS tools and software licenses
+6400,Rent and facilities,Expense,Operating expenses,Debit,"Rent, utilities, electricity, office upkeep"
+6500,Professional fees,Expense,Operating expenses,Debit,"Legal, audit, accounting and consulting"
+6600,Travel and entertainment,Expense,Operating expenses,Debit,"Travel, meals and entertainment"
+6700,Depreciation and amortization,Expense,Operating expenses,Debit,"Depreciation of equipment, amortization of intangibles"
+6800,Bad debt expense,Expense,Operating expenses,Debit,Provision for uncollectible receivables
+6900,Other operating expenses,Expense,Operating expenses,Debit,"Bank charges, telephone, office supplies and other"
+7000,Interest expense,Expense,Other income and expense,Debit,Interest on loans and overdrafts
+7100,"Other income and expense, net",Other,Other income and expense,Credit,"Interest income, FX gains and losses, other non-operating"
+8000,Income tax expense,Expense,Income tax,Debit,"Current and deferred income tax, corporation tax"

@@ -1,0 +1,92 @@
+entity_id,account_number,account_name,expected_target,acceptable_targets,must_flag,difficulty,note
+NBA,1010,Chase Operating Checking,1000,1000,N,easy,
+NBA,1020,Chase Savings,1000,1000,N,easy,
+NBA,1030,Stripe Clearing,1000,1000;1350,Y,hard,Policy call: processor balance as cash or other current asset
+NBA,1200,Accounts Receivable,1100,1100,N,trap,Same number as Lumina 1200 Unbilled receivables
+NBA,1210,Allowance for Bad Debts,1150,1150,N,medium,Contra asset
+NBA,1300,Prepaid Insurance,1300,1300,N,easy,
+NBA,1310,Prepaid Software,1300,1300,N,easy,
+NBA,1320,Employee Advances,1350,1350,N,medium,
+NBA,1500,Computer Equipment,1500,1500,N,easy,
+NBA,1510,Studio Equipment,1500,1500,N,easy,
+NBA,1590,Accum Depr - Equipment,1550,1550,N,medium,Abbreviated name
+NBA,1600,Podcast Catalog Rights,1400,1400;1600,Y,hard,Content asset vs intangible; material balance
+NBA,1700,Security Deposits,1900,1900,N,medium,Same number as Lumina 1700 Goodwill
+NBA,2000,Accounts Payable,2000,2000,N,easy,
+NBA,2100,Credit Card - Amex,2000,2000;2100,Y,hard,Corporate card: payable or accrued
+NBA,2200,Accrued Liabilities,2100,2100,N,trap,Same number as Lumina 2200 Deferred revenue
+NBA,2210,Accrued Wages,2150,2150,N,medium,
+NBA,2220,Accrued PTO,2150,2150,N,medium,PTO not in target name
+NBA,2300,Deferred Sponsorship Revenue,2200,2200,N,trap,Same number as Lumina 2300 Sales tax payable
+NBA,2400,Sales Tax Payable,2300,2300,N,trap,Same number as Lumina 2400 Content liabilities
+NBA,2500,Host Royalties Payable,2400,2400;2000,Y,hard,Creator royalties owed: content liability or AP
+NBA,2700,SBA Loan,2600,2600,N,medium,Acronym; loan is long-term debt
+NBA,3000,Members' Capital,3000,3000,N,medium,LLC equity
+NBA,3100,Members' Distributions,3100,3000;3100,Y,hard,Debit equity; reduces capital or retained earnings
+NBA,3900,Retained Earnings,3100,3100,N,easy,
+NBA,4000,Sponsorship Revenue,4100,4100,N,medium,Sponsorship = advertising
+NBA,4010,Programmatic Ad Revenue,4100,4100,N,easy,
+NBA,4100,Premium Subscriptions,4000,4000,N,trap,Same number as Lumina 4100 Advertising revenue
+NBA,4200,Content Licensing Income,4200,4200,N,easy,
+NBA,4900,Merch Sales,4900,4900,N,medium,
+NBA,5000,Host Royalties,5000,5000,N,medium,
+NBA,5100,Hosting - Megaphone,5100,5100,N,medium,Vendor name in account
+NBA,5200,Stripe Fees,5200,5200,N,medium,Vendor name in account
+NBA,6000,Salaries & Wages,6000,6000,N,easy,
+NBA,6010,Payroll Taxes,6050,6050,N,easy,
+NBA,6020,Health Insurance,6050,6050,N,medium,Benefits
+NBA,6030,Contractors - Editors,6000,6000;6500,Y,hard,Contract labor vs professional fees
+NBA,6100,Facebook Ads,6200,6200,N,medium,Same number as Lumina 6100 Stock-based compensation
+NBA,6110,Promo Swaps,6200,6200,Y,hard,Credit balance on an expense account
+NBA,6200,Software Subscriptions,6300,6300,N,trap,Same number as Lumina 6200 Marketing
+NBA,6300,Rent,6400,6400,N,trap,Same number as Lumina 6300 Software
+NBA,6310,Utilities,6400,6400,N,easy,
+NBA,6400,Legal & Accounting,6500,6500,N,trap,Same number as Lumina 6400 Rent
+NBA,6500,Travel,6600,6600,N,trap,Same number as Lumina 6500 Professional fees
+NBA,6510,Meals,6600,6600,N,medium,
+NBA,6600,Depreciation Expense,6700,6700,N,trap,Same number as Lumina 6600 Travel
+NBA,6700,Bad Debt,6800,6800,N,trap,Same number as Lumina 6700 D&A
+NBA,6800,Bank Charges,6900,6900,N,trap,Same number as Lumina 6800 Bad debt
+NBA,6900,Ask My Accountant,,,Y,suspense,Suspense account: never auto-map
+NBA,7000,Interest Expense,7000,7000,N,easy,
+NBA,7100,Interest Income,7100,7100,N,easy,
+KML,0030,Office Equipment and Fixtures,1500,1500,N,easy,
+KML,0031,Office Equipment Depreciation,1550,1550,N,medium,"Accumulated, not expense"
+KML,0050,Motor Vehicles,1500,1500,N,medium,
+KML,0051,Motor Vehicles Depreciation,1550,1550,N,medium,"Accumulated, not expense"
+KML,1100,Trade Debtors,1100,1100,N,medium,UK term for receivables
+KML,1103,Prepayments,1300,1300,N,medium,UK term
+KML,1104,Accrued Income,1200,1200,N,hard,Asset despite 'income' in name
+KML,1200,Bank Current Account,1000,1000,Y,trap,Overdrawn: credit balance on cash; same number as Lumina 1200
+KML,1210,Bank Deposit Account,1000,1000,N,easy,
+KML,1230,Petty Cash,1000,1000,N,easy,
+KML,2100,Trade Creditors,2000,2000,N,medium,UK term; same number as Lumina 2100 Accrued expenses
+KML,2109,Accruals,2100,2100,N,medium,
+KML,2110,Deferred Income,2200,2200,N,medium,UK term
+KML,2200,VAT Liability,2300,2300,N,trap,Same number as Lumina 2200 Deferred revenue
+KML,2210,PAYE and NIC Payable,2150,2150,N,hard,UK payroll withholdings
+KML,2230,Corporation Tax,2350,2350,N,hard,"UK term; balance sheet, not expense"
+KML,2300,Bank Loan,2600,2600,N,easy,
+KML,3000,Ordinary Shares,3000,3000,N,medium,UK share capital
+KML,3200,Profit and Loss Account,3100,3100,N,hard,UK reserves = retained earnings
+KML,4000,Sales - Advertising,4100,4100,N,easy,
+KML,4010,Sales - Licensing,4200,4200,N,easy,
+KML,4900,Other Income,4900,4900;7100,Y,hard,Operating or non-operating
+KML,5000,Cost of Sales - Production,5000,5000,N,medium,
+KML,6201,Advertising,6200,6200,N,medium,"Expense, not revenue"
+KML,7000,Gross Wages,6000,6000,N,trap,Same number as Lumina 7000 Interest expense
+KML,7006,Employers NI,6050,6050,N,hard,UK employer payroll tax
+KML,7010,Directors' Remuneration,6000,6000,N,hard,UK term for director pay
+KML,7100,Rent,6400,6400,N,trap,Same number as Lumina 7100 Other income
+KML,7200,Electricity,6400,6400,N,medium,
+KML,7400,Travelling,6600,6600,N,easy,
+KML,7500,Office Stationery,6900,6900,N,medium,
+KML,7502,Telephone and Internet,6900,6900,N,medium,
+KML,7600,Legal Fees,6500,6500,N,easy,
+KML,7601,Audit and Accountancy,6500,6500,N,medium,
+KML,7900,Bank Interest Charges,7000,7000,N,medium,"Interest, not bank fees"
+KML,7906,Exchange Rate Variance,7100,7100,N,hard,FX loss
+KML,8000,Depreciation,6700,6700,N,trap,Same number as Lumina 8000 Income tax
+KML,8200,Corporation Tax Charge,8000,8000,N,hard,UK term for income tax expense
+KML,9998,Suspense Account,,,Y,suspense,Suspense account: never auto-map
+NBA,6120,Influencer Marketing,6200,6200,Y,new,New account in November: not in approved mapping
