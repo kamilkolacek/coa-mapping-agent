@@ -1,0 +1,63 @@
+entity_id,account_number,account_name,pick,rating,reason
+NBA,1010,Chase Operating Checking,1000,high,An operating bank checking account is cash; the lease candidate only shares the word operating
+NBA,1020,Chase Savings,1000,high,A bank savings account is cash and cash equivalents
+NBA,1030,Stripe Clearing,1350,medium,Funds held by a payment processor; Cash was not a candidate and policy decides cash versus other current asset
+NBA,1210,Allowance for Bad Debts,1150,high,Reserve against receivables with a credit balance is the doubtful accounts allowance
+NBA,1300,Prepaid Insurance,1300,high,Insurance paid in advance is a prepaid expense
+NBA,1310,Prepaid Software,1300,high,Software paid in advance is a prepaid expense
+NBA,1320,Employee Advances,1350,high,The target description lists employee advances under other current assets
+NBA,1500,Computer Equipment,1500,high,Computers are property and equipment at cost
+NBA,1510,Studio Equipment,1500,high,Studio equipment is property and equipment at cost
+NBA,1590,Accum Depr - Equipment,1550,high,Abbreviation of accumulated depreciation on equipment; credit balance fits the contra asset
+NBA,1600,Podcast Catalog Rights,1400,medium,Catalog rights fit content assets but could be an intangible from the deal; large balance needs a person to confirm
+NBA,1700,Security Deposits,1900,high,The target description lists security deposits under other non-current assets
+NBA,2100,Credit Card - Amex,2000,medium,Lumina's chart puts corporate card balances in accounts payable; some groups treat them as accruals so confirm policy
+NBA,2210,Accrued Wages,2150,high,Wages owed belong in accrued payroll rather than general accrued expenses
+NBA,2220,Accrued PTO,2150,high,PTO owed to staff is accrued payroll and benefits
+NBA,2300,Deferred Sponsorship Revenue,2200,high,Sponsorship billed before it is earned is deferred revenue
+NBA,2500,Host Royalties Payable,2000,low,Royalties owed to hosts; Content liabilities (2400) may fit better but was not a candidate
+NBA,2700,SBA Loan,2600,high,An SBA loan is a bank loan so long-term debt
+NBA,3100,Members' Distributions,3100,medium,Distributions to LLC members reduce retained earnings; some groups net them against members' capital
+NBA,4010,Programmatic Ad Revenue,4100,high,Programmatic ads are advertising revenue
+NBA,4100,Premium Subscriptions,4000,high,Premium subscriptions are subscription revenue
+NBA,4200,Content Licensing Income,4200,high,Fees for licensing content are licensing revenue
+NBA,4900,Merch Sales,4900,high,Merchandise sales belong in other revenue; they are not advertising
+NBA,5000,Host Royalties,5000,high,Royalties paid to creators are content costs and royalties
+NBA,5100,Hosting - Megaphone,5100,high,Megaphone is a podcast hosting platform so hosting and delivery
+NBA,5200,Stripe Fees,5200,high,Stripe is a payment processor so its fees are payment processing fees
+NBA,6020,Health Insurance,6050,high,Employee health insurance is a benefit
+NBA,6030,Contractors - Editors,6000,medium,Contract editors fit contract labor in salaries and wages; could be professional fees depending on the arrangement
+NBA,6100,Facebook Ads,6200,high,Paid social ads are marketing and advertising
+NBA,6110,Promo Swaps,6200,medium,Promotional swaps are a marketing program; the credit balance is unusual for an expense and should be checked
+NBA,6310,Utilities,6400,high,Utilities sit in rent and facilities
+NBA,6400,Legal & Accounting,6500,high,Legal and accounting are professional fees
+NBA,6510,Meals,6600,high,Meals are travel and entertainment
+NBA,6600,Depreciation Expense,6700,high,Depreciation expense belongs in depreciation and amortization
+NBA,6700,Bad Debt,6800,high,Bad debt is the provision for uncollectible receivables
+NBA,6800,Bank Charges,6900,high,The target description lists bank charges under other operating expenses
+NBA,7100,Interest Income,7100,high,Interest income is non-operating other income
+KML,0030,Office Equipment and Fixtures,1500,high,Office equipment and fixtures are property and equipment at cost
+KML,0031,Office Equipment Depreciation,1550,high,A credit balance in the asset range is accumulated depreciation not the expense
+KML,0050,Motor Vehicles,1500,high,Vehicles are property and equipment at cost
+KML,0051,Motor Vehicles Depreciation,1550,high,A credit balance in the asset range is accumulated depreciation not the expense
+KML,1200,Bank Current Account,1000,high,A UK current account is cash at bank; it is overdrawn so the credit balance needs a look
+KML,1210,Bank Deposit Account,1000,high,A UK deposit account is cash at bank
+KML,1230,Petty Cash,1000,high,Petty cash is cash
+KML,2200,VAT Liability,2300,high,VAT owed is sales tax payable not deferred revenue
+KML,2210,PAYE and NIC Payable,2150,high,PAYE and national insurance withheld from pay are payroll withholdings owed
+KML,2300,Bank Loan,2600,high,A bank loan is long-term debt
+KML,4000,Sales - Advertising,4100,high,Advertising sales are advertising revenue
+KML,4010,Sales - Licensing,4200,high,Licensing sales are licensing revenue
+KML,5000,Cost of Sales - Production,5000,high,Production costs in cost of sales are content costs
+KML,6201,Advertising,6200,high,Advertising in the expense range is marketing spend not revenue
+KML,7000,Gross Wages,6000,high,Gross wages are salaries and wages
+KML,7006,Employers NI,6050,high,Employer national insurance is an employer payroll tax
+KML,7010,Directors' Remuneration,6000,high,Director pay is in salaries and wages per the target description
+KML,7200,Electricity,6400,high,The target description lists electricity under rent and facilities
+KML,7500,Office Stationery,6900,high,Office supplies are other operating expenses
+KML,7502,Telephone and Internet,6900,high,The target description lists telephone under other operating expenses
+KML,7600,Legal Fees,6500,high,Legal fees are professional fees
+KML,7601,Audit and Accountancy,6500,high,Audit and accounting are professional fees
+KML,7900,Bank Interest Charges,7000,high,Interest charged by the bank is interest expense not a bank fee
+KML,7906,Exchange Rate Variance,7100,high,Exchange gains and losses are non-operating other income and expense
+KML,8200,Corporation Tax Charge,8000,high,Corporation tax charge is UK income tax expense

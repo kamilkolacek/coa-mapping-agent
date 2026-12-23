@@ -36,11 +36,23 @@ coa_mapper/          the Python package
   data.py            load the CSVs into lists of dicts (stage 1)
   match.py           rule matching, scores and review flags (stage 2)
 tests/               unittest tests, one file per stage
+.claude/commands/
+  map-review.md      the /map-review judgment step (stage 3)
+examples/sample-run/
+  claude_picks.csv   one reviewed set of Claude Code picks, so tests run without calling Claude
 data/                sample data: target chart, source trial balances, ranges, answer key
   synonyms.csv       general accounting glossary (UK and US terms), not answers
   materiality.csv    each entity's materiality level, for the MATERIAL flag
 output/              files the agent writes (not committed)
 ```
+
+## The judgment step (/map-review)
+
+Claude Code decides only the accounts the rules left under 0.80, picking from each
+account's own top three candidates in `output/candidates.csv`, or NONE. It rates itself
+high (0.85), medium (0.70) or low (0.50). Use medium for policy calls where two targets
+could both be right, so a person sees them. Never pick for suspense accounts and never
+read the answer key.
 
 ## Commands
 

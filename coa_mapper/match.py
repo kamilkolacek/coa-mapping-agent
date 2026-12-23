@@ -255,6 +255,72 @@ def map_trial_balance(tb, targets, synonyms=None, approved=None, materiality=Non
     return rows, candidates
 
 
+# ---------------------------------------------------------------- Claude Code's picks
+
+# Score for each rating Claude Code gives its own pick (from the spec).
+CLAUDE_SCORES = {"high": 0.85, "medium": 0.70, "low": 0.50}
+
+
+def load_picks(path):
+    """{(entity_id, account_number): pick row} from a claude_picks.csv file.
+    Columns: entity_id, account_number, account_name, pick, rating, reason.
+    pick is a target account id, or NONE when no candidate fits."""
+    if path is None or not Path(path).exists():
+        return {}
+    return {(r["entity_id"], r["account_number"]): r for r in read_csv(path)}
+
+
+def apply_picks(rows, candidates, picks, targets, approved=None, materiality=None):
+    """Merge Claude Code's picks into the rule results.
+
+    Only rows the rules left under 0.80 are changed, and only with a target
+    from that row's own top three. Suspense accounts are never touched.
+    Returns a list of warnings for picks that were ignored."""
+    approved = load_approved() if approved is None else approved
+    materiality = load_materiality() if materiality is None else materiality
+    by_id = {t["account_id"]: t for t in targets}
+    warnings = []
+    for row in rows:
+        key = (row["entity_id"], row["account_number"])
+        pick = picks.get(key)
+        if pick is None:
+            continue
+        label = f"{row['entity_id']} {row['account_number']} {row['account_name']}"
+        if row["method"] in ("suspense", "approved", "exact") or row["confidence"] >= REVIEW_BELOW:
+            warnings.append(f"{label}: not open for judgment, pick ignored")
+            continue
+        rating = pick["rating"].strip().lower()
+        if rating not in CLAUDE_SCORES:
+            warnings.append(f"{label}: rating '{pick['rating']}' is not high, medium or low, pick ignored")
+            continue
+        allowed = [c["target_id"] for c in candidates[key]]
+        if pick["pick"] == "NONE":
+            # No candidate fits: leave unmapped for a person to decide.
+            row.update(target_id="", target_name="", confidence=0.0, method="claude",
+                       reason=f"Claude Code: no candidate fits. {pick['reason']}",
+                       flags=["LOW_CONFIDENCE"])
+            continue
+        if pick["pick"] not in allowed:
+            warnings.append(f"{label}: pick {pick['pick']} is not one of {allowed}, pick ignored")
+            continue
+        target = by_id[pick["pick"]]
+        score = CLAUDE_SCORES[rating]
+        if not types_agree(row["source_type"], target["account_type"]):
+            score -= TYPE_PENALTY
+        if wrong_side(row["balance"], target):
+            score -= SIGN_PENALTY
+        row.update(target_id=target["account_id"], target_name=target["account_name"],
+                   confidence=round(score, 2), method="claude",
+                   reason=f"Claude Code ({rating}): {pick['reason']}", flags=[])
+        add_flags(row, row, target, approved, materiality)
+    return warnings
+
+
+def review_queue(rows):
+    """Every flagged row, largest balance first."""
+    return sorted([r for r in rows if r["flags"]], key=lambda r: -abs(r["balance"]))
+
+
 # ---------------------------------------------------------------- output files
 
 MAPPING_COLUMNS = ["entity_id", "account_number", "account_name", "source_type", "balance",
@@ -269,6 +335,11 @@ def write_mapping(rows, path):
         w.writeheader()
         for r in rows:
             w.writerow({**r, "flags": ";".join(r["flags"]), "balance": f"{r['balance']:.2f}"})
+
+
+def write_review_queue(rows, path):
+    """output/review_queue.csv: the flagged rows, largest balance first."""
+    write_mapping(review_queue(rows), path)
 
 
 def write_candidates(rows, candidates, path):
@@ -310,23 +381,30 @@ def accuracy(rows, answer_key_path=DATA_DIR / "answer_key.csv"):
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "output"
 
 
-def run_rules(tb_path, out_dir=OUTPUT_DIR):
-    """Load one trial balance, map it with the rules, and write
-    mapping.csv and candidates.csv. Returns (rows, candidates)."""
+def run_rules(tb_path, out_dir=OUTPUT_DIR, picks_path=None):
+    """Load one trial balance, map it with the rules, merge Claude Code's picks
+    if a picks file is given, and write mapping.csv, candidates.csv and
+    review_queue.csv. Returns (rows, candidates, warnings)."""
     from .data import load_target_coa, load_trial_balance
+    targets = load_target_coa()
     tb = load_trial_balance(tb_path)
-    rows, candidates = map_trial_balance(tb, load_target_coa())
-    write_mapping(rows, Path(out_dir) / "mapping.csv")
+    rows, candidates = map_trial_balance(tb, targets)
     write_candidates(rows, candidates, Path(out_dir) / "candidates.csv")
-    return rows, candidates
+    warnings = apply_picks(rows, candidates, load_picks(picks_path), targets)
+    write_mapping(rows, Path(out_dir) / "mapping.csv")
+    write_review_queue(rows, Path(out_dir) / "review_queue.csv")
+    return rows, candidates, warnings
 
 
 if __name__ == "__main__":
-    # python3 -m coa_mapper.match data/source_tb_northbeam_2026-10.csv
+    # python3 -m coa_mapper.match data/source_tb_northbeam_2026-10.csv [output/claude_picks.csv]
     import sys
-    rows, _ = run_rules(sys.argv[1])
+    picks = sys.argv[2] if len(sys.argv) > 2 else None
+    rows, _, warnings = run_rules(sys.argv[1], picks_path=picks)
+    for w in warnings:
+        print("Warning:", w)
     right, mappable = accuracy(rows)
     flagged = sum(1 for r in rows if r["flags"])
-    print(f"Mapped {len(rows)} accounts. Rules alone: {right} of {mappable} right "
-          f"on the first pick ({right / mappable:.0%}). {flagged} flagged for review.")
-    print("Wrote output/mapping.csv and output/candidates.csv")
+    print(f"Mapped {len(rows)} accounts: {right} of {mappable} right on the first pick "
+          f"({right / mappable:.0%}). {flagged} in the review queue.")
+    print("Wrote output/mapping.csv, output/candidates.csv and output/review_queue.csv")
