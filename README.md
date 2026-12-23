@@ -2,7 +2,7 @@
 
 An open-source agent that maps an acquired company's trial balance to a group's standard chart of accounts, scores every match, and sends only the doubtful or risky accounts to a person for review.
 
-> **Status:** in development. The sample data and the spec are ready; the code is being built in five stages (see [Roadmap](#roadmap)). Figures below marked *target* are goals, not results yet.
+> **Status:** in development. Stage 1 of 5 is done: the data loads and every trial balance is checked (see [Roadmap](#roadmap)). Figures below marked *target* are goals, not results yet.
 
 ## The problem
 
