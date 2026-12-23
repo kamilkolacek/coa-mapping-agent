@@ -90,6 +90,8 @@ python3 -m unittest discover tests -v
 
 To skip Claude and use the saved picks instead: `python3 -m coa_mapper data/source_tb_northbeam_2026-10.csv --picks examples/sample-run/claude_picks.csv`.
 
+**Using your own trial balances?** [INSTRUCTIONS.md](INSTRUCTIONS.md) walks through preparing the files, running a month, working the review queue, approving, and fixing common problems.
+
 ---
 
 ## What the review queue looks like
@@ -232,7 +234,7 @@ Trial balances are at month end, with income statement accounts year to date, an
 | Number trap | 12 | 5 | Kestrel 7000 Gross Wages, not Lumina 7000 Interest expense |
 | Suspense | 1 | 1 | Ask My Accountant, never mapped |
 
-**To use your own data**, export a trial balance with the same columns (`entity_id, entity_name, period_end, currency, account_number, account_name, debit, credit`), add the source chart's number ranges to `data/source_account_ranges.csv` and a materiality level to `data/materiality.csv`, and swap in your group chart as `data/target_coa.csv`.
+**To use your own data**, follow [INSTRUCTIONS.md](INSTRUCTIONS.md). In short: export a trial balance with the same columns (`entity_id, entity_name, period_end, currency, account_number, account_name, debit, credit`), add the source chart's number ranges to `data/source_account_ranges.csv` and a materiality level to `data/materiality.csv`, and swap in your group chart as `data/target_coa.csv`.
 
 ---
 
@@ -240,6 +242,7 @@ Trial balances are at month end, with income statement accounts year to date, an
 
 ```
 CLAUDE.md                        agent instructions and hard rules
+INSTRUCTIONS.md                  step-by-step guide for running it on your own data
 .claude/commands/map-review.md   the /map-review judgment step
 coa_mapper/                      the Python package
   data.py                        load the CSV files
