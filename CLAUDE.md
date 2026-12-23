@@ -34,7 +34,10 @@ Split of work:
 ```
 coa_mapper/          the Python package
   data.py            load the CSVs into lists of dicts (stage 1)
-  match.py           rule matching, scores and review flags (stage 2)
+  match.py           rule matching, scores, review flags, merging Claude's picks (stages 2-3)
+  rollup.py          mapped trial balance, tie-out checks, approve step (stage 4)
+  agent.py           runs the whole thing on one trial balance
+  __main__.py        command line: python3 -m coa_mapper
 tests/               unittest tests, one file per stage
 .claude/commands/
   map-review.md      the /map-review judgment step (stage 3)
@@ -43,6 +46,7 @@ examples/sample-run/
 data/                sample data: target chart, source trial balances, ranges, answer key
   synonyms.csv       general accounting glossary (UK and US terms), not answers
   materiality.csv    each entity's materiality level, for the MATERIAL flag
+  approved_mappings.csv  written by the approve step; reused next period (not in the repo)
 output/              files the agent writes (not committed)
 ```
 
@@ -57,6 +61,8 @@ read the answer key.
 ## Commands
 
 ```bash
-python3 -m unittest discover tests -v                          # run all tests
-python3 -m coa_mapper.match data/source_tb_northbeam_2026-10.csv   # rules only
+python3 -m unittest discover tests -v                                  # run all tests
+python3 -m coa_mapper data/source_tb_northbeam_2026-10.csv               # rules, then /map-review
+python3 -m coa_mapper data/source_tb_northbeam_2026-10.csv --picks output/claude_picks.csv
+python3 -m coa_mapper approve output/mapping.csv                         # after a person signs off
 ```

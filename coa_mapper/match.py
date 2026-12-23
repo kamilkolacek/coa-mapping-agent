@@ -83,12 +83,23 @@ def load_materiality(path=DATA_DIR / "materiality.csv"):
     return {r["entity_id"]: float(r["materiality"]) for r in read_csv(path)}
 
 
-def load_approved(path=DATA_DIR / "approved_mappings.csv"):
-    """{(entity_id, account_number): target_id} from earlier, reviewed periods.
-    Missing file (the first period) -> empty dict."""
-    if not Path(path).exists():
+APPROVED_FILE = DATA_DIR / "approved_mappings.csv"
+
+
+def load_approved(path=APPROVED_FILE):
+    """{(entity_id, account_number): approved row} from earlier, reviewed periods.
+    Each row has account_name and target_id. Missing file (the first period)
+    -> empty dict."""
+    if path is None or not Path(path).exists():
         return {}
-    return {(r["entity_id"], r["account_number"]): r["target_id"] for r in read_csv(path)}
+    return {(r["entity_id"], r["account_number"]): r for r in read_csv(path)}
+
+
+def still_approved(account, approved):
+    """True when this account was approved before AND still has the same name.
+    A renamed account is treated as new, so a person looks at it again."""
+    prior = approved.get((account["entity_id"], account["account_number"]))
+    return prior is not None and normalize(prior["account_name"]) == normalize(account["account_name"])
 
 
 # ---------------------------------------------------------------- the checks
@@ -187,10 +198,13 @@ def map_account(account, targets, synonyms, approved, materiality):
         "method": "", "reason": "", "flags": [],
     }
 
-    if key in approved:                                   # step 1
-        target = by_id[approved[key]]
+    if still_approved(account, approved):                 # step 1
+        target = by_id[approved[key]["target_id"]]
         row.update(method="approved", confidence=APPROVED_SCORE,
+                   target_id=target["account_id"], target_name=target["account_name"],
                    reason="Approved in an earlier period")
+        # A person already reviewed this one, so no penalties and no flags.
+        return row, candidates
     elif is_suspense(account):                            # step 2
         row.update(method="suspense", reason="Suspense-style account: never mapped automatically")
         row["flags"].append("SUSPENSE")
@@ -209,8 +223,8 @@ def map_account(account, targets, synonyms, approved, materiality):
 
     row["target_id"] = target["account_id"]
     row["target_name"] = target["account_name"]
-    # Penalties for approved and exact picks (similarity scores already include them).
-    if row["method"] in ("approved", "exact"):
+    # Penalties for exact picks (similarity scores already include them).
+    if row["method"] == "exact":
         if not types_agree(account["source_type"], target["account_type"]):
             row["confidence"] -= TYPE_PENALTY
         if wrong_side(account["balance"], target):
@@ -374,37 +388,3 @@ def accuracy(rows, answer_key_path=DATA_DIR / "answer_key.csv"):
         if r["target_id"] in answer["acceptable_targets"].split(";"):
             right += 1
     return right, mappable
-
-
-# ---------------------------------------------------------------- run the rules
-
-OUTPUT_DIR = Path(__file__).resolve().parent.parent / "output"
-
-
-def run_rules(tb_path, out_dir=OUTPUT_DIR, picks_path=None):
-    """Load one trial balance, map it with the rules, merge Claude Code's picks
-    if a picks file is given, and write mapping.csv, candidates.csv and
-    review_queue.csv. Returns (rows, candidates, warnings)."""
-    from .data import load_target_coa, load_trial_balance
-    targets = load_target_coa()
-    tb = load_trial_balance(tb_path)
-    rows, candidates = map_trial_balance(tb, targets)
-    write_candidates(rows, candidates, Path(out_dir) / "candidates.csv")
-    warnings = apply_picks(rows, candidates, load_picks(picks_path), targets)
-    write_mapping(rows, Path(out_dir) / "mapping.csv")
-    write_review_queue(rows, Path(out_dir) / "review_queue.csv")
-    return rows, candidates, warnings
-
-
-if __name__ == "__main__":
-    # python3 -m coa_mapper.match data/source_tb_northbeam_2026-10.csv [output/claude_picks.csv]
-    import sys
-    picks = sys.argv[2] if len(sys.argv) > 2 else None
-    rows, _, warnings = run_rules(sys.argv[1], picks_path=picks)
-    for w in warnings:
-        print("Warning:", w)
-    right, mappable = accuracy(rows)
-    flagged = sum(1 for r in rows if r["flags"])
-    print(f"Mapped {len(rows)} accounts: {right} of {mappable} right on the first pick "
-          f"({right / mappable:.0%}). {flagged} in the review queue.")
-    print("Wrote output/mapping.csv, output/candidates.csv and output/review_queue.csv")
