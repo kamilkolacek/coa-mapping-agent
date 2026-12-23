@@ -18,6 +18,9 @@ tagged yet; 0.1.0 below is the proposed first release.
 - `data/approval_log.csv`: one line for every account each time it's approved, with the time, who
   approved it, the previous and new target, and whether it was new, changed or reconfirmed. The
   agent only ever adds to it.
+- `client docs/`: an executive brief, a 10-slide client pitch deck, a pilot statement of work
+  template, a controls and risk memo, and an internal practice one-pager, each as a PDF with a
+  Markdown or PowerPoint copy.
 
 ### Changed
 
