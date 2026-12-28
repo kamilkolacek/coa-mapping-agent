@@ -12,6 +12,12 @@ Part of a series of finance agents. All data is synthetic, for the fictional **L
 
 ---
 
+## Media
+
+**[COA Mapping Overview Video](media/COA%20Mapping%20Overview%20Video.mp4)** (30 seconds, 1080p, with music): the whole process on the sample data, from loading the two trial balances to the review queue, the tie-out and the second month. Every figure in it comes from [`examples/sample-run/`](examples/sample-run/).
+
+---
+
 ## The problem
 
 After an acquisition or an ERP migration, the controller's team must map every source account to the group chart before the first consolidated close. Done by hand in Excel, this takes days, and the easy-looking parts are where mistakes hide:
@@ -258,6 +264,7 @@ coa_mapper/                      the Python package
 data/                            synthetic inputs and the answer key
 examples/sample-run/             Claude's saved picks and full outputs for both companies and November
 docs/                            step-by-step guide with diagrams (GUIDE.md) and a PDF copy
+media/                           30-second overview video
 tests/                           unittest tests, one file per build stage
 ```
 
