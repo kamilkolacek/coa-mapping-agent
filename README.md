@@ -14,6 +14,8 @@ Part of a series of finance agents. All data is synthetic, for the fictional **L
 
 ## Media
 
+**[COA Mapping Agent Step-by-Step Video](media/COA%20Mapping%20Agent%20Step-by-Step%20Video.mp4)** (2 minutes 20 seconds, 1080p, narrated, with subtitles): the agent working through one month step by step, from loading the two trial balances through the rules, Claude Code's judgment calls, the review queue, the tie-out and approval, to November's short review. The screens are mock-ups of the sample data, and the voice is Kokoro, an open-source voice model (Apache 2.0). Every figure in it comes from a fresh run of the sample data, the same as [`examples/sample-run/`](examples/sample-run/).
+
 **[COA Mapping Overview Video](media/COA%20Mapping%20Overview%20Video.mp4)** (30 seconds, 1080p, with music): the whole process on the sample data, from loading the two trial balances to the review queue, the tie-out and the second month. Every figure in it comes from [`examples/sample-run/`](examples/sample-run/).
 
 ---
@@ -264,7 +266,7 @@ coa_mapper/                      the Python package
 data/                            synthetic inputs and the answer key
 examples/sample-run/             Claude's saved picks and full outputs for both companies and November
 docs/                            step-by-step guide with diagrams (GUIDE.md) and a PDF copy
-media/                           30-second overview video
+media/                           narrated step-by-step video and 30-second overview video
 tests/                           unittest tests, one file per build stage
 ```
 
